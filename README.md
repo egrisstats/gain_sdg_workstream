@@ -26,7 +26,7 @@ indicator, and a **✻** if the value comes from a GAIN example.
 ## Publish (GitHub Pages)
 Push this folder to a repo, then **Settings → Pages → Deploy from branch → `main` / root**.
 
-**Live link:** https://mitrovif.github.io/gain-sdg-workstream/
+**Live link:** https://mitrovif.github.io/gain_sdg_workstream/
 
 ## Scope & caveats
 Government-produced GAIN-example data, 2018+. Values are computed, report-extracted, or estimated
