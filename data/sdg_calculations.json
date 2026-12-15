@@ -1,0 +1,4554 @@
+{
+ "indicators": [
+  {
+   "code": "1.4.2",
+   "name": "Secure tenure",
+   "numerator": "People with documented rights to their dwelling or land",
+   "denominator": "All people in the group",
+   "priority": true,
+   "official": "Proportion of total adult population with secure tenure rights to land, (a) with legally recognized documentation, and (b) who perceive their rights to land as secure, by sex and type of tenure",
+   "check": "The official indicator also counts people who perceive their rights as secure; these values use documents only.",
+   "rows": [
+    {
+     "country": "Mozambique",
+     "src": "JIPS/UN-HABITAT Pemba profiling 2025",
+     "fam": "JIPS and UN-Habitat urban profiling, Pemba",
+     "year": "2025",
+     "gv": "hh_type",
+     "g1": "IDPs in camps",
+     "g2": "Non-displaced",
+     "r": 17,
+     "h": 58,
+     "what": "Whether the household has a document for its dwelling or land",
+     "vars": [
+      "S6Q5",
+      "S6Q2"
+     ],
+     "rule": "1 DUAT single / legal title, 2 DUAT collective, 3 Owners certificate (declaration de compra)",
+     "w": "my_weight",
+     "old": false,
+     "den": "households that were asked S6Q5, i.e. owners only (S6Q2 = Own); renters and \"Granted\" housing are excluded",
+     "lvl": "Household (one row per @_parent_index; the file is person-level with household answers repeated on every member row)",
+     "file": "UNHCR_MOZ_2025_PROFILING_data_main_v2.1.csv",
+     "gc": [
+      "1 = IDPs in Camps",
+      "2 = Non-displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       17.3,
+       58.41
+      ],
+      "pub": [
+       17,
+       58
+      ],
+      "n": [
+       396,
+       1238
+      ],
+      "note": "Among households that own their dwelling. Among all households the values are 14% and 50%.",
+      "script": "unhcr"
+     },
+     "iso": "MOZ",
+     "id": "MOZ-1.4.2"
+    }
+   ]
+  },
+  {
+   "code": "2.1.2",
+   "name": "Food insecurity",
+   "numerator": "People who are food-insecure on the survey's measure",
+   "denominator": "All people in the group",
+   "priority": false,
+   "official": "Prevalence of moderate or severe food insecurity in the population, based on the Food Insecurity Experience Scale (FIES)",
+   "check": "The official indicator uses the Food Insecurity Experience Scale. Every survey here uses another measure, and not the same one, so values are not comparable across surveys.",
+   "rows": [
+    {
+     "country": "Bangladesh",
+     "src": "WB BGD CBPS-HFT R3",
+     "fam": "Cox's Bazar Panel Survey, round 3",
+     "year": "",
+     "gv": "settlement_type",
+     "g1": "Rohingya in camps",
+     "g2": "Host",
+     "r": 31,
+     "h": 32,
+     "what": "Whether meals were reduced or skipped",
+     "vars": [
+      "fs_fewer_meals_r3"
+     ],
+     "rule": "1 = Yes",
+     "w": "hh_weight_r3",
+     "old": false,
+     "den": "households with a Yes/No answer (48 with no answer excluded; no -97 Refused present)",
+     "lvl": "Household",
+     "file": "cbps_tracking_r3_basic needs.dta",
+     "gc": [
+      "Refugee camp (settlement_type=2, same households as stratum=3 Camp)",
+      "Host (settlement_type=1, high + low spillover)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       30.9,
+       31.8
+      ],
+      "pub": [
+       31,
+       32
+      ],
+      "n": [
+       1436,
+       2168
+      ],
+      "note": "One question on reducing or skipping meals; the reference period is not in the file.",
+      "script": "wb"
+     },
+     "iso": "BGD",
+     "id": "BGD-2.1.2"
+    },
+    {
+     "country": "Cameroon",
+     "src": "UNHCR CMR Profiling",
+     "fam": "UNHCR profiling survey",
+     "year": "2024",
+     "gv": "HOUSEHOLD_STATUS",
+     "g1": "IDPs",
+     "g2": "Host",
+     "r": 51,
+     "h": 32,
+     "what": "Coping strategies when food is short",
+     "vars": [
+      "rCSI_LEVEL"
+     ],
+     "rule": "3 = 19+: High",
+     "w": "unweighted",
+     "old": false,
+     "den": "all households (no missing values in rCSI_LEVEL)",
+     "lvl": "Household",
+     "file": "UNHCR_CMR_2024_PROFILING_data_household_v2.1.csv",
+     "gc": [
+      "1 = Internally Displaced (IDP) Household",
+      "2 = Non-Displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       50.78,
+       32.08
+      ],
+      "pub": [
+       51,
+       32
+      ],
+      "n": [
+       1274,
+       1412
+      ],
+      "note": "Reproduced only without weights. With the file's weight (WEIGHT_FINAL) the values are 56% and 36%. The measure is a coping strategy index, not the Food Insecurity Experience Scale.",
+      "script": "unhcr"
+     },
+     "iso": "CMR",
+     "id": "CMR-2.1.2"
+    },
+    {
+     "country": "Ecuador",
+     "src": "WB ECU HFPS-VEN",
+     "fam": "World Bank high-frequency phone survey of Venezuelans",
+     "year": "2021",
+     "gv": "venez",
+     "g1": "Venezuelans",
+     "g2": "",
+     "r": 42,
+     "h": null,
+     "what": "Whether the household ran out of food in the last 30 days",
+     "vars": [
+      "u04_01"
+     ],
+     "rule": "1 = si",
+     "w": "unweighted",
+     "old": false,
+     "den": "all 401 respondents in the wave 1 Venezuelan file (no missing)",
+     "lvl": "Household (one respondent per household, phone survey)",
+     "file": "593_ph2w1_venezcasos_library.dta",
+     "gc": [
+      "Venezuelans (venez=1, whole file)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       42.1,
+       null
+      ],
+      "pub": [
+       42,
+       null
+      ],
+      "n": [
+       401,
+       null
+      ],
+      "note": "Unweighted, wave 1 only. With the file's weights the value is 46% to 49%.",
+      "script": "wb"
+     },
+     "iso": "ECU",
+     "id": "ECU-2.1.2"
+    },
+    {
+     "country": "Pakistan",
+     "src": "UNHCR PAK FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2024",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 47,
+     "h": 33,
+     "what": "Days each of 8 food groups was eaten in the last 7",
+     "vars": [
+      "Food11aa",
+      "Food12a",
+      "Food13a",
+      "Food14a",
+      "Food15a",
+      "Food16a",
+      "Food17a",
+      "Food18a"
+     ],
+     "rule": "Food Consumption Score of 35 or less: days eaten in the last 7, weighted cereals 2, pulses 3, dairy 4, meat, fish and eggs 4, vegetables 1, fruit 1, oil 0.5, sugar 0.5",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with all eight answers",
+     "lvl": "Households",
+     "file": "UNHCR_PAK_2024_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       46.8,
+       33.5
+      ],
+      "pub": [
+       47,
+       33
+      ],
+      "n": [
+       3519,
+       1499
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "PAK",
+     "id": "PAK-2.1.2"
+    },
+    {
+     "country": "South Sudan",
+     "src": "UNHCR SSD FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2023",
+     "gv": "Intro_07_1",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 90,
+     "h": 90,
+     "what": "Days each of 8 food groups was eaten in the last 7",
+     "vars": [
+      "Food_div1",
+      "Food_div2",
+      "Food_div3",
+      "Food_div4",
+      "Food_div5",
+      "Food_div6",
+      "Food_div7",
+      "Food_div8"
+     ],
+     "rule": "Food Consumption Score of 35 or less: days eaten in the last 7, weighted cereals 2, pulses 3, dairy 4, meat, fish and eggs 4, vegetables 1, fruit 1, oil 0.5, sugar 0.5",
+     "w": "wgh_samp_resc_pop",
+     "old": false,
+     "den": "Households with all eight answers",
+     "lvl": "Households",
+     "file": "UNHCR_SSD_2023_FDS_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community North"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       90.1,
+       89.6
+      ],
+      "pub": [
+       90,
+       90
+      ],
+      "n": [
+       2052,
+       983
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "SSD",
+     "id": "SSD-2.1.2"
+    },
+    {
+     "country": "Zambia",
+     "src": "UNHCR ZAM FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2025",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 76,
+     "h": 76,
+     "what": "Days each of 8 food groups was eaten in the last 7",
+     "vars": [
+      "Food11aa",
+      "Food12a",
+      "Food13a",
+      "Food14a",
+      "Food15a",
+      "Food16a",
+      "Food17a",
+      "Food18a"
+     ],
+     "rule": "Food Consumption Score of 35 or less: days eaten in the last 7, weighted cereals 2, pulses 3, dairy 4, meat, fish and eggs 4, vegetables 1, fruit 1, oil 0.5, sugar 0.5",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with all eight answers",
+     "lvl": "Households",
+     "file": "UNHCR_ZAM_2025_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host Community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       76.5,
+       75.9
+      ],
+      "pub": [
+       76,
+       76
+      ],
+      "n": [
+       2366,
+       1211
+      ],
+      "note": "",
+      "script": "fds",
+      "third": {
+       "Former Refugees": [
+        77.2,
+        722
+       ]
+      }
+     },
+     "iso": "ZMB",
+     "id": "ZMB-2.1.2"
+    }
+   ]
+  },
+  {
+   "code": "2.2.1",
+   "name": "Child stunting, under 5",
+   "numerator": "Children under 5 whose height for age is below minus 2 standard deviations",
+   "denominator": "All children under 5 who were measured",
+   "priority": true,
+   "official": "Prevalence of stunting (height for age <-2 standard deviation from the median of the World Health Organization (WHO) Child Growth Standards) among children under 5 years of age",
+   "check": "",
+   "rows": [
+    {
+     "country": "Malawi",
+     "src": "Malawi DHS 2024",
+     "fam": "Demographic and Health Survey",
+     "year": "2024",
+     "gv": "shcamps",
+     "g1": "Refugees in camp",
+     "g2": "Host",
+     "r": 34,
+     "h": 38,
+     "what": "Height and age of children under 5, measured",
+     "vars": [
+      "hc70"
+     ],
+     "rule": "hc70 < -200 (height-for-age below -2 SD, WHO standard)",
+     "w": "shv005 for camp, hv005 for the rest",
+     "old": false,
+     "den": "children with a valid hc70 (not missing, not 9996/9997/9998 flagged)",
+     "lvl": "Person (child under 5)",
+     "file": "MWPR81FL.dta",
+     "gc": [
+      "1 = yes",
+      "0 = no"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       34.38,
+       37.78
+      ],
+      "pub": [
+       34,
+       38
+      ],
+      "n": [
+       312,
+       5806
+      ],
+      "note": "",
+      "script": "dhs_mics"
+     },
+     "iso": "MWI",
+     "id": "MWI-2.2.1"
+    }
+   ]
+  },
+  {
+   "code": "4.1.2",
+   "name": "School attendance, ages 6 to 17",
+   "numerator": "Children aged 6 to 17 attending school",
+   "denominator": "All children aged 6 to 17",
+   "priority": false,
+   "official": "Completion rate (primary education, lower secondary education, upper secondary education)",
+   "check": "The official indicator is the completion rate. These values are attendance.",
+   "rows": [
+    {
+     "country": "Malawi",
+     "src": "Malawi DHS 2024",
+     "fam": "Demographic and Health Survey",
+     "year": "2024",
+     "gv": "shcamps",
+     "g1": "Refugees in camp",
+     "g2": "Host",
+     "r": 87,
+     "h": 86,
+     "what": "Whether each child attended school this year",
+     "vars": [
+      "hv121",
+      "hv105"
+     ],
+     "rule": "hv121 = 2 (attended at some time); code 1 does not occur in the file",
+     "w": "shv005 for camp, hv005 for the rest",
+     "old": false,
+     "den": "all listed household members aged 6-17 (hv105), no missing hv121 in that age range",
+     "lvl": "Person (household member)",
+     "file": "MWPR81FL.dta",
+     "gc": [
+      "1 = yes",
+      "0 = no"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       86.68,
+       86.37
+      ],
+      "pub": [
+       87,
+       86
+      ],
+      "n": [
+       1229,
+       32815
+      ],
+      "note": "The file records attendance at any time in the school year, not current attendance.",
+      "script": "dhs_mics"
+     },
+     "iso": "MWI",
+     "id": "MWI-4.1.2"
+    },
+    {
+     "country": "Nigeria",
+     "src": "WB-UNHCR Nigeria IDP survey",
+     "fam": "World Bank and UNHCR IDP survey",
+     "year": "2018",
+     "gv": "migr_idp",
+     "g1": "IDPs",
+     "g2": "Host",
+     "r": 70,
+     "h": 74,
+     "what": "Whether each child currently attends school",
+     "vars": [
+      "B_4_3_hhm_edu_current",
+      "B_1_1_hhm_age"
+     ],
+     "rule": "B_4_3_hhm_edu_current = 1 Yes",
+     "w": "weight",
+     "old": false,
+     "den": "members with age 6-17 and a Yes/No answer (9 with no answer excluded)",
+     "lvl": "Person (household members aged 6-17)",
+     "file": "1_cleanoutput/hhm.dta",
+     "gc": [
+      "IDP (migr_idp=1)",
+      "Host community (migr_idp=0)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       69.8,
+       74.3
+      ],
+      "pub": [
+       70,
+       74
+      ],
+      "n": [
+       3174,
+       3408
+      ],
+      "note": "",
+      "script": "wb"
+     },
+     "iso": "NGA",
+     "id": "NGA-4.1.2"
+    },
+    {
+     "country": "South Sudan",
+     "src": "UNHCR SSD FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2023",
+     "gv": "Intro_07_1",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 81,
+     "h": 49,
+     "what": "Whether each child is currently going to school",
+     "vars": [
+      "HH_Educ02a",
+      "ageYears"
+     ],
+     "rule": "Yes",
+     "w": "wgh_samp_resc_pop",
+     "old": false,
+     "den": "Children aged 6 to 17 with a yes or no answer",
+     "lvl": "Household members",
+     "file": "UNHCR_SSD_2023_FDS_data_roster.csv",
+     "gc": [
+      "Refugees",
+      "Host community North"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       81.0,
+       49.2
+      ],
+      "pub": [
+       81,
+       49
+      ],
+      "n": [
+       4965,
+       2530
+      ],
+      "note": "Corrected on 23 November 2026, from 81% and 47%. The earlier host value used all children aged 6 to 17 as denominator, the refugee value only children with an answer.",
+      "script": "fds"
+     },
+     "iso": "SSD",
+     "id": "SSD-4.1.2"
+    },
+    {
+     "country": "Lebanon",
+     "src": "MICS 2011 Lebanon (Palestinians)",
+     "fam": "MICS, Palestinian camps and gatherings",
+     "year": "2011",
+     "gv": "",
+     "g1": "Palestinian refugees",
+     "g2": "",
+     "r": 84,
+     "h": null,
+     "what": "Whether each child currently attends school",
+     "vars": [
+      "ED5",
+      "HL6"
+     ],
+     "rule": "ED5 = 1 (Yes, attended school during current school year 2010-2011)",
+     "w": "hhweight (as carried in hl.sav)",
+     "old": true,
+     "den": "household members aged 6-17 (HL6) with an ED5 answer (1 or 2); the 94 children who never attended school (ED3 = 2, ED5 skipped) or have ED3 missing are NOT in the denominator",
+     "lvl": "Person (household member)",
+     "file": "hl.sav",
+     "gc": [
+      "whole sample (Palestinian refugees in Lebanon: camps and gatherings)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       84.35,
+       null
+      ],
+      "pub": [
+       84,
+       null
+      ],
+      "n": [
+       5528,
+       null
+      ],
+      "note": "Children who never attended school are not asked the question and were left out. With all children aged 6 to 17 the value is 83%.",
+      "script": "dhs_mics"
+     },
+     "iso": "LBN",
+     "id": "LBN-4.1.2"
+    },
+    {
+     "country": "Zambia",
+     "src": "UNHCR ZAM FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2025",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 88,
+     "h": 81,
+     "what": "Whether each child is currently going to school",
+     "vars": [
+      "HH_Educ02a",
+      "agetouse"
+     ],
+     "rule": "Yes",
+     "den": "Children aged 6 to 17 with a yes or no answer",
+     "lvl": "Household members",
+     "file": "UNHCR_ZAM_2025_FDS_v2_data_roster.csv",
+     "w": "wgh_strata_spec",
+     "gc": [
+      "Refugees",
+      "Host Community"
+     ],
+     "old": false,
+     "v": {
+      "st": "new",
+      "rc": [
+       87.8,
+       80.8
+      ],
+      "pub": [
+       null,
+       null
+      ],
+      "n": [
+       3372,
+       1877
+      ],
+      "note": "Not in the published values file. Calculated with the same script and definition as South Sudan and Pakistan.",
+      "script": "fds",
+      "third": {
+       "Former Refugees": [
+        84.4,
+        1149
+       ]
+      }
+     },
+     "iso": "ZMB",
+     "id": "ZMB-4.1.2"
+    }
+   ]
+  },
+  {
+   "code": "6.1.1",
+   "name": "Drinking water",
+   "numerator": "People whose main drinking water source is improved",
+   "denominator": "All people in the group",
+   "priority": true,
+   "official": "Proportion of population using safely managed drinking water services",
+   "check": "The official indicator is safely managed water, which needs a water quality test. These values are the basic-water proxy.",
+   "rows": [
+    {
+     "country": "DR Congo",
+     "src": "UNHCR COD Kasai Profiling",
+     "fam": "UNHCR profiling survey, Grand Kasaï",
+     "year": "2023",
+     "gv": "s00q0_HHtype_HHH",
+     "g1": "IDPs",
+     "g2": "Host",
+     "r": 30,
+     "h": 38,
+     "what": "Main source of drinking water",
+     "vars": [
+      "s06q15_WaterSource"
+     ],
+     "rule": "1 Faucet in dwelling, 2 Faucet in yard/parcel, 3 Public faucet/fountain, 4 Faucet at neighbour's house, 5 Pumped well or borehole, 6 Protected well, 8 Protected spring, 10 Rainwater (11 Truck with tank, 12 Cart with small tank, 14 Bottled water also improved under JMP but have zero households)",
+     "w": "unweighted",
+     "old": false,
+     "den": "all households with a water source value (1 missing in whole file) and a group value",
+     "lvl": "Household",
+     "file": "UNHCR_COD_2023_KASAI_data_household_v2.1.dta (same data as the .csv)",
+     "gc": [
+      "2 = IDP",
+      "1 = Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       29.68,
+       38.42
+      ],
+      "pub": [
+       30,
+       38
+      ],
+      "n": [
+       1004,
+       1429
+      ],
+      "note": "No weight variable exists in the file.",
+      "script": "unhcr"
+     },
+     "iso": "COD",
+     "id": "COD-6.1.1"
+    },
+    {
+     "country": "Kenya",
+     "src": "WB-UNHCR KEN RHHS",
+     "fam": "World Bank and UNHCR refugee and host household survey",
+     "year": "2021",
+     "gv": "sample",
+     "g1": "Refugees",
+     "g2": "Host",
+     "r": 99,
+     "h": 100,
+     "what": "Main source of drinking water",
+     "vars": [
+      "e09"
+     ],
+     "rule": "5 Protected Spring, 7 Protected Well, 9 Borehole/Tube well, 10 Piped into dwelling, 11 Piped to yard/plot, 12 Bottled water, 13 Rain/Harvested water, 14 Water Vendor, 15 Public tap/Standpipe (i.e. everything except 1-4 surface water, 6 unprotected spring, 8 unprotected well, 96 other)",
+     "w": "weight",
+     "old": false,
+     "den": "all households (no missing values in the variable)",
+     "lvl": "Household",
+     "file": "hh.dta",
+     "gc": [
+      "Refugees (sample=1)",
+      "Nationals (sample=0; core + wider host strata)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       99.2,
+       99.7
+      ],
+      "pub": [
+       99,
+       100
+      ],
+      "n": [
+       2405,
+       2433
+      ],
+      "note": "Water bought from a vendor is counted as improved. Without it the values are 92% and 85%.",
+      "script": "wb"
+     },
+     "iso": "KEN",
+     "id": "KEN-6.1.1"
+    },
+    {
+     "country": "Mozambique",
+     "src": "JIPS/UN-HABITAT Pemba profiling 2025",
+     "fam": "JIPS and UN-Habitat urban profiling, Pemba",
+     "year": "2025",
+     "gv": "hh_type",
+     "g1": "IDPs in camps",
+     "g2": "Non-displaced",
+     "r": 67,
+     "h": 82,
+     "what": "Main source of drinking water and time to fetch it",
+     "vars": [
+      "S7Q7",
+      "S7Q8"
+     ],
+     "rule": "S7Q7 anything except 6 Unprotected well and 8 River/dam/lake/ponds/stream/canal (so 96 \"Other\" is counted as improved) AND S7Q8 = 1 Less than 30 minutes",
+     "w": "my_weight",
+     "old": false,
+     "den": "all households (no missing)",
+     "lvl": "Household (one row per @_parent_index; the file is person-level with household answers repeated on every member row)",
+     "file": "UNHCR_MOZ_2025_PROFILING_data_main_v2.1.csv",
+     "gc": [
+      "1 = IDPs in Camps",
+      "2 = Non-displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       66.66,
+       81.9
+      ],
+      "pub": [
+       67,
+       82
+      ],
+      "n": [
+       495,
+       1484
+      ],
+      "note": "Reproduced only when the answer 'other' counts as an improved source. With the strict list the values are 66% and 81%. The file separates under and over 30 minutes only.",
+      "script": "unhcr"
+     },
+     "iso": "MOZ",
+     "id": "MOZ-6.1.1"
+    },
+    {
+     "country": "Pakistan",
+     "src": "UNHCR PAK FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2024",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 92,
+     "h": 90,
+     "what": "Main source of drinking water",
+     "vars": [
+      "BD01"
+     ],
+     "rule": "Every source except unprotected well, unprotected spring, surface water and 'other'. Tanker, cart and packaged water count (current JMP list)",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_PAK_2024_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       92.2,
+       89.9
+      ],
+      "pub": [
+       92,
+       90
+      ],
+      "n": [
+       3519,
+       1499
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "PAK",
+     "id": "PAK-6.1.1"
+    },
+    {
+     "country": "South Sudan",
+     "src": "UNHCR SSD FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2023",
+     "gv": "Intro_07_1",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 97,
+     "h": 88,
+     "what": "Main source of drinking water",
+     "vars": [
+      "BD01"
+     ],
+     "rule": "Every source except unprotected well, unprotected spring, surface water and 'other'. Tanker, cart and packaged water count (current JMP list)",
+     "w": "wgh_samp_resc_pop",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_SSD_2023_FDS_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community North"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       97.4,
+       87.5
+      ],
+      "pub": [
+       97,
+       88
+      ],
+      "n": [
+       2068,
+       990
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "SSD",
+     "id": "SSD-6.1.1"
+    },
+    {
+     "country": "Zambia",
+     "src": "UNHCR ZAM FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2025",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 98,
+     "h": 75,
+     "what": "Main source of drinking water",
+     "vars": [
+      "BD01"
+     ],
+     "rule": "Every source except unprotected well, unprotected spring, surface water and 'other'. Tanker, cart and packaged water count (current JMP list)",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_ZAM_2025_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host Community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       98.3,
+       75.2
+      ],
+      "pub": [
+       98,
+       75
+      ],
+      "n": [
+       2366,
+       1211
+      ],
+      "note": "",
+      "script": "fds",
+      "third": {
+       "Former Refugees": [
+        92.7,
+        722
+       ]
+      }
+     },
+     "iso": "ZMB",
+     "id": "ZMB-6.1.1"
+    },
+    {
+     "country": "Lebanon",
+     "src": "MICS 2011 Lebanon (Palestinians)",
+     "fam": "MICS, Palestinian camps and gatherings",
+     "year": "2011",
+     "gv": "",
+     "g1": "Palestinian refugees",
+     "g2": "",
+     "r": 100,
+     "h": null,
+     "what": "Main source of drinking water",
+     "vars": [
+      "WS1"
+     ],
+     "rule": "11,12,13,14 piped/public tap; 21 tube well; 31 protected well; 41 protected spring; 51 rainwater; 61 tanker-truck; 71 cart with small tank; 91 bottled water",
+     "w": "hhweight",
+     "old": true,
+     "den": "all completed households (HH9=1)",
+     "lvl": "Household (member-level gives the same rounded value)",
+     "file": "hh.sav",
+     "gc": [
+      "whole sample (Palestinian refugees in Lebanon: camps and gatherings)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       99.83,
+       null
+      ],
+      "pub": [
+       100,
+       null
+      ],
+      "n": [
+       4747,
+       null
+      ],
+      "note": "Reaches 100% only because tanker truck, cart and bottled water count as improved (about a quarter of households use a tanker). Under the definition MICS used in 2011 the value is 71%.",
+      "script": "dhs_mics"
+     },
+     "iso": "LBN",
+     "id": "LBN-6.1.1"
+    },
+    {
+     "country": "Somalia",
+     "src": "WB SOM SHFS-W1",
+     "fam": "Somali High Frequency Survey, wave 1",
+     "year": "2016",
+     "gv": "ind",
+     "g1": "IDPs",
+     "g2": "Urban and rural host",
+     "r": 84,
+     "h": 89,
+     "what": "Main source of drinking water",
+     "vars": [
+      "drink_water"
+     ],
+     "rule": "1 Piped water into the home, 2 Piped water into compound, 3 Public tap, 4 Tubewell/borehole, 5 Protected dug well, 7 Protected spring, 9 Rainwater collection, 10 Bottled water, 12 Tanker-truck (not counted: 6, 8 unprotected, 11 Cart with small tank/drum, 13 surface water, 1000 Other)",
+     "w": "weight",
+     "old": true,
+     "den": "all households, including the 32 with no answer (counted as not improved)",
+     "lvl": "Household",
+     "file": "Output hh.dta",
+     "gc": [
+      "IDP Settlements (ind=4)",
+      "Host = Mogadishu + Other Urban + Rural (ind=1,2,3)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       84.4,
+       88.6
+      ],
+      "pub": [
+       84,
+       89
+      ],
+      "n": [
+       431,
+       3686
+      ],
+      "note": "Tanker truck is counted as improved, cart with small tank is not. The unadjusted weight is used; with the adjusted weight the host value is 93%.",
+      "script": "wb"
+     },
+     "iso": "SOM",
+     "id": "SOM-6.1.1"
+    }
+   ]
+  },
+  {
+   "code": "6.2.1",
+   "name": "Sanitation",
+   "numerator": "People using an improved sanitation facility",
+   "denominator": "All people in the group",
+   "priority": false,
+   "official": "Proportion of population using (a) safely managed sanitation services and (b) a hand-washing facility with soap and water",
+   "check": "The official indicator is safely managed sanitation. These values are use of an improved facility.",
+   "rows": [
+    {
+     "country": "DR Congo",
+     "src": "UNHCR COD Kasai Profiling",
+     "fam": "UNHCR profiling survey, Grand Kasaï",
+     "year": "2023",
+     "gv": "s00q0_HHtype_HHH",
+     "g1": "IDPs",
+     "g2": "Host",
+     "r": 8,
+     "h": 6,
+     "what": "Type of toilet facility",
+     "vars": [
+      "s06q25_Toilet"
+     ],
+     "rule": "1 Manual flush / Flush, 2 Flush connected to a sewage system/septic tank/cistern, 3 Cistern, 4 Composting toilet",
+     "w": "unweighted",
+     "old": false,
+     "den": "all households with a toilet value (1 missing in whole file) and a group value",
+     "lvl": "Household",
+     "file": "UNHCR_COD_2023_KASAI_data_household_v2.1.dta (same data as the .csv)",
+     "gc": [
+      "2 = IDP",
+      "1 = Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       8.47,
+       6.16
+      ],
+      "pub": [
+       8,
+       6
+      ],
+      "n": [
+       1004,
+       1429
+      ],
+      "note": "No weight variable exists in the file. Nearly all households counted use a composting toilet; the question has no 'pit latrine with slab' answer.",
+      "script": "unhcr"
+     },
+     "iso": "COD",
+     "id": "COD-6.2.1"
+    },
+    {
+     "country": "Kenya",
+     "src": "WB-UNHCR KEN RHHS",
+     "fam": "World Bank and UNHCR refugee and host household survey",
+     "year": "2021",
+     "gv": "sample",
+     "g1": "Refugees",
+     "g2": "Host",
+     "r": 97,
+     "h": 94,
+     "what": "Type of toilet facility",
+     "vars": [
+      "e10"
+     ],
+     "rule": "1 Flush to Main Sewer, 2 Flush to Septic tank, 3 Flush to Cess pool, 4 VIP Pit Latrin, 5 Pit latrine covered, 10 Flush to Bio-septic tank (not counted: 6 Pit Latrine uncovered, 7 Bucket latrine, 8 Open, 96 Other)",
+     "w": "weight",
+     "old": false,
+     "den": "all households (no missing values in the variable)",
+     "lvl": "Household",
+     "file": "hh.dta",
+     "gc": [
+      "Refugees (sample=1)",
+      "Nationals (sample=0; core + wider host strata)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       97.5,
+       93.8
+      ],
+      "pub": [
+       97,
+       94
+      ],
+      "n": [
+       2405,
+       2433
+      ],
+      "note": "",
+      "script": "wb"
+     },
+     "iso": "KEN",
+     "id": "KEN-6.2.1"
+    },
+    {
+     "country": "Pakistan",
+     "src": "UNHCR PAK FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2024",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 74,
+     "h": 95,
+     "what": "Type of toilet facility",
+     "vars": [
+      "SAN01"
+     ],
+     "rule": "Any flush or pour-flush toilet (including flush to open drain), ventilated improved pit, pit latrine with slab, composting toilet",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_PAK_2024_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       74.2,
+       94.6
+      ],
+      "pub": [
+       74,
+       95
+      ],
+      "n": [
+       3519,
+       1499
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "PAK",
+     "id": "PAK-6.2.1"
+    },
+    {
+     "country": "South Sudan",
+     "src": "UNHCR SSD FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2023",
+     "gv": "Intro_07_1",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 58,
+     "h": 18,
+     "what": "Type of toilet facility",
+     "vars": [
+      "SAN01"
+     ],
+     "rule": "Any flush or pour-flush toilet (including flush to open drain), ventilated improved pit, pit latrine with slab, composting toilet",
+     "w": "wgh_samp_resc_pop",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_SSD_2023_FDS_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community North"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       58.5,
+       18.1
+      ],
+      "pub": [
+       58,
+       18
+      ],
+      "n": [
+       2068,
+       990
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "SSD",
+     "id": "SSD-6.2.1"
+    },
+    {
+     "country": "Zambia",
+     "src": "UNHCR ZAM FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2025",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 75,
+     "h": 29,
+     "what": "Type of toilet facility",
+     "vars": [
+      "SAN01"
+     ],
+     "rule": "Any flush or pour-flush toilet (including flush to open drain), ventilated improved pit, pit latrine with slab, composting toilet",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_ZAM_2025_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host Community"
+     ],
+     "v": {
+      "st": "near",
+      "rc": [
+       75.9,
+       29.6
+      ],
+      "pub": [
+       75,
+       29
+      ],
+      "n": [
+       2366,
+       1211
+      ],
+      "note": "Recalculation gives 76% and 30%, one point above the published values.",
+      "script": "fds",
+      "third": {
+       "Former Refugees": [
+        35.9,
+        722
+       ]
+      }
+     },
+     "iso": "ZMB",
+     "id": "ZMB-6.2.1"
+    },
+    {
+     "country": "Lebanon",
+     "src": "MICS 2011 Lebanon (Palestinians)",
+     "fam": "MICS, Palestinian camps and gatherings",
+     "year": "2011",
+     "gv": "",
+     "g1": "Palestinian refugees",
+     "g2": "",
+     "r": 98,
+     "h": null,
+     "what": "Type of toilet facility",
+     "vars": [
+      "WS8",
+      "WS9"
+     ],
+     "rule": "WS8 in 11,12,13,15 (flush to sewer/septic/pit/unknown), 21 VIP, 22 pit latrine with slab AND WS9 = 2 (not shared)",
+     "w": "hhweight",
+     "old": true,
+     "den": "all completed households (HH9=1), WS8 'Other'/'Missing' kept in denominator",
+     "lvl": "Household (member-level gives the same rounded value)",
+     "file": "hh.sav",
+     "gc": [
+      "whole sample (Palestinian refugees in Lebanon: camps and gatherings)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       97.69,
+       null
+      ],
+      "pub": [
+       98,
+       null
+      ],
+      "n": [
+       4747,
+       null
+      ],
+      "note": "",
+      "script": "dhs_mics"
+     },
+     "iso": "LBN",
+     "id": "LBN-6.2.1"
+    },
+    {
+     "country": "Somalia",
+     "src": "WB SOM SHFS-W1",
+     "fam": "Somali High Frequency Survey, wave 1",
+     "year": "2016",
+     "gv": "ind",
+     "g1": "IDPs",
+     "g2": "Urban and rural host",
+     "r": 24,
+     "h": 81,
+     "what": "Type of toilet facility",
+     "vars": [
+      "toilet_type"
+     ],
+     "rule": "1 Water closet (flush), 2 Pit latrine; plus households with no answer (38) fall in the numerator because the rule is \"not 3 Public toilet, not 4 Open space, not 1000 Other\"",
+     "w": "weight",
+     "old": true,
+     "den": "all households",
+     "lvl": "Household",
+     "file": "Output hh.dta",
+     "gc": [
+      "IDP Settlements (ind=4)",
+      "Host = Mogadishu + Other Urban + Rural (ind=1,2,3)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       24.3,
+       80.6
+      ],
+      "pub": [
+       24,
+       81
+      ],
+      "n": [
+       431,
+       3686
+      ],
+      "note": "The question has five answers, not the JMP list. Public toilet counts as not improved (251 of 430 IDP households use one) and 38 households with no answer were counted as improved. Without those 38 the host value is 80%.",
+      "script": "wb"
+     },
+     "iso": "SOM",
+     "id": "SOM-6.2.1"
+    }
+   ]
+  },
+  {
+   "code": "7.1.1",
+   "name": "Access to electricity",
+   "numerator": "People whose household has electricity",
+   "denominator": "All people in the group",
+   "priority": true,
+   "official": "Proportion of population with access to electricity",
+   "check": "Surveys count different sources: some grid only, some include solar and generators.",
+   "rows": [
+    {
+     "country": "Cameroon",
+     "src": "UNHCR CMR Profiling",
+     "fam": "UNHCR profiling survey",
+     "year": "2025",
+     "gv": "HOUSEHOLD_STATUS_SR",
+     "g1": "IDPs",
+     "g2": "Host",
+     "r": 95,
+     "h": 93,
+     "what": "Whether the household is connected to the grid",
+     "vars": [
+      "AEQ0"
+     ],
+     "rule": "\"Yes\" (access to electricity from the public distribution network)",
+     "w": "WEIGHT_FINAL",
+     "old": false,
+     "den": "all households (no missing)",
+     "lvl": "Household",
+     "file": "CMR_PROFILING_2025_round2_anon.zip :: UNHCR_CMR_2025_PROFILING_data_household_v2.1.csv (2025 round 2, NOT the 2024 file in disagg/cmr)",
+     "gc": [
+      "Internally Displaced (IDP) Household",
+      "Non-Displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       94.95,
+       93.34
+      ],
+      "pub": [
+       95,
+       93
+      ],
+      "n": [
+       1017,
+       1521
+      ],
+      "note": "From the 2025 second round of the profiling, a different file from the 2024 one used for food insecurity. Grid connection only.",
+      "script": "unhcr"
+     },
+     "iso": "CMR",
+     "id": "CMR-7.1.1"
+    },
+    {
+     "country": "Kenya",
+     "src": "WB-UNHCR KEN RHHS",
+     "fam": "World Bank and UNHCR refugee and host household survey",
+     "year": "2021",
+     "gv": "sample",
+     "g1": "Refugees",
+     "g2": "Host",
+     "r": 99,
+     "h": 98,
+     "what": "Whether the household has electricity",
+     "vars": [
+      "electricity",
+      "e11"
+     ],
+     "rule": "electricity = 1 Yes",
+     "w": "unweighted",
+     "old": false,
+     "den": "all households (no missing values in the variable)",
+     "lvl": "Household",
+     "file": "hh.dta",
+     "gc": [
+      "Refugees (sample=1)",
+      "Nationals (sample=0; core + wider host strata)"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       99.1,
+       98.1
+      ],
+      "pub": [
+       99,
+       98
+      ],
+      "n": [
+       2405,
+       2433
+      ],
+      "note": "Reproduced only without weights; weighted it is 99% and 97%. The variable is the main source of lighting being electricity, so solar is not counted.",
+      "script": "wb"
+     },
+     "iso": "KEN",
+     "id": "KEN-7.1.1"
+    },
+    {
+     "country": "Malawi",
+     "src": "Malawi DHS 2024",
+     "fam": "Demographic and Health Survey",
+     "year": "2024",
+     "gv": "shcamps",
+     "g1": "Refugees in camp",
+     "g2": "Host",
+     "r": 25,
+     "h": 16,
+     "what": "Whether the household has electricity",
+     "vars": [
+      "hv206"
+     ],
+     "rule": "1 = yes",
+     "w": "shv005 for camp households, hv005 for all other households",
+     "old": false,
+     "den": "all interviewed households (hv206 has no missing values)",
+     "lvl": "Household",
+     "file": "MWHR81FL.dta",
+     "gc": [
+      "1 = yes",
+      "0 = no"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       25.23,
+       15.84
+      ],
+      "pub": [
+       25,
+       16
+      ],
+      "n": [
+       681,
+       22414
+      ],
+      "note": "Share of households. As a share of people the camp value is 30%.",
+      "script": "dhs_mics"
+     },
+     "iso": "MWI",
+     "id": "MWI-7.1.1"
+    },
+    {
+     "country": "Mozambique",
+     "src": "JIPS/UN-HABITAT Pemba profiling 2025",
+     "fam": "JIPS and UN-Habitat urban profiling, Pemba",
+     "year": "2025",
+     "gv": "hh_type",
+     "g1": "IDPs in camps",
+     "g2": "Non-displaced",
+     "r": 37,
+     "h": 78,
+     "what": "Main source of electricity",
+     "vars": [
+      "S7Q11"
+     ],
+     "rule": "1 Yes, public electricity grid; 2 Yes, generator/solar",
+     "w": "my_weight",
+     "old": false,
+     "den": "all households (no missing)",
+     "lvl": "Household (one row per @_parent_index; the file is person-level with household answers repeated on every member row)",
+     "file": "UNHCR_MOZ_2025_PROFILING_data_main_v2.1.csv",
+     "gc": [
+      "1 = IDPs in Camps",
+      "2 = Non-displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       36.51,
+       77.99
+      ],
+      "pub": [
+       37,
+       78
+      ],
+      "n": [
+       495,
+       1484
+      ],
+      "note": "",
+      "script": "unhcr"
+     },
+     "iso": "MOZ",
+     "id": "MOZ-7.1.1"
+    },
+    {
+     "country": "Pakistan",
+     "src": "UNHCR PAK FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2024",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 62,
+     "h": 66,
+     "what": "Electricity access tier, derived by UNHCR in the file",
+     "vars": [
+      "C070101"
+     ],
+     "rule": "Tier 1 or above",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_PAK_2024_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       62.1,
+       65.7
+      ],
+      "pub": [
+       62,
+       66
+      ],
+      "n": [
+       3519,
+       1499
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "PAK",
+     "id": "PAK-7.1.1"
+    },
+    {
+     "country": "South Sudan",
+     "src": "UNHCR SSD FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2023",
+     "gv": "Intro_07_1",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 1,
+     "h": 1,
+     "what": "Main source of electricity",
+     "vars": [
+      "HE01"
+     ],
+     "rule": "Any source except 'no electricity', 'dry cell battery / torch' and 'other'",
+     "w": "wgh_samp_resc_pop",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_SSD_2023_FDS_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host community North"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       0.7,
+       1.2
+      ],
+      "pub": [
+       1,
+       1
+      ],
+      "n": [
+       2068,
+       990
+      ],
+      "note": "Checked against the answers: 99% of refugee households and 84% of host households say 'no electricity in household'; another 13% of host households use only a torch or dry-cell battery, which is not counted. The host sample is communities near the camps in the north, not the whole country.",
+      "script": "fds"
+     },
+     "iso": "SSD",
+     "id": "SSD-7.1.1"
+    },
+    {
+     "country": "Zambia",
+     "src": "UNHCR ZAM FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2025",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 24,
+     "h": 13,
+     "what": "Electricity access tier, derived by UNHCR in the file",
+     "vars": [
+      "C070101"
+     ],
+     "rule": "Tier 1 or above",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Households with an answer",
+     "lvl": "Households",
+     "file": "UNHCR_ZAM_2025_FDS_v2_data_main.csv",
+     "gc": [
+      "Refugees",
+      "Host Community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       24.3,
+       12.9
+      ],
+      "pub": [
+       24,
+       13
+      ],
+      "n": [
+       2262,
+       1201
+      ],
+      "note": "",
+      "script": "fds",
+      "third": {
+       "Former Refugees": [
+        7.6,
+        722
+       ]
+      }
+     },
+     "iso": "ZMB",
+     "id": "ZMB-7.1.1"
+    },
+    {
+     "country": "Lebanon",
+     "src": "MICS 2011 Lebanon (Palestinians)",
+     "fam": "MICS, Palestinian camps and gatherings",
+     "year": "2011",
+     "gv": "",
+     "g1": "Palestinian refugees",
+     "g2": "",
+     "r": 100,
+     "h": null,
+     "what": "Whether the household has electricity",
+     "vars": [
+      "HC8A"
+     ],
+     "rule": "1 = Yes",
+     "w": "hhweight",
+     "old": true,
+     "den": "all completed households (HH9=1); HC8A has no missing among them",
+     "lvl": "Household (member-level gives the same rounded value)",
+     "file": "hh.sav",
+     "gc": [
+      "whole sample (Palestinian refugees in Lebanon: camps and gatherings)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       99.69,
+       null
+      ],
+      "pub": [
+       100,
+       null
+      ],
+      "n": [
+       4747,
+       null
+      ],
+      "note": "",
+      "script": "dhs_mics"
+     },
+     "iso": "LBN",
+     "id": "LBN-7.1.1"
+    }
+   ]
+  },
+  {
+   "code": "8.5.2",
+   "name": "Unemployment rate",
+   "numerator": "People not employed, who looked for work and are available to start",
+   "denominator": "People employed plus people unemployed (the labour force)",
+   "priority": true,
+   "official": "Unemployment rate, by sex, age and persons with disabilities",
+   "check": "",
+   "rows": [
+    {
+     "country": "Pakistan",
+     "src": "UNHCR PAK FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2024",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 11,
+     "h": 9,
+     "what": "Work in the last 7 days, job search in the last 30 days, availability within 14 days",
+     "vars": [
+      "EMP01",
+      "EMP02",
+      "EMP03",
+      "EMP04",
+      "EMP05",
+      "EMP25a",
+      "EMP29"
+     ],
+     "rule": "Not employed (no to EMP01 to EMP05), looked for a paid job (EMP25a) and could start within 14 days (EMP29)",
+     "w": "wgh_strata_spec_resp",
+     "old": false,
+     "den": "Employed plus unemployed among the randomly selected adults",
+     "lvl": "One randomly selected adult per household",
+     "file": "UNHCR_PAK_2024_FDS_v2_data_member.csv",
+     "gc": [
+      "Refugees",
+      "Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       10.8,
+       8.9
+      ],
+      "pub": [
+       11,
+       9
+      ],
+      "n": [
+       1412,
+       454
+      ],
+      "note": "",
+      "script": "fds"
+     },
+     "iso": "PAK",
+     "id": "PAK-8.5.2"
+    }
+   ]
+  },
+  {
+   "code": "10.3.1",
+   "name": "Discrimination",
+   "numerator": "People who say they experienced discrimination",
+   "denominator": "All people in the group",
+   "priority": true,
+   "official": "Proportion of population reporting having personally felt discriminated against or harassed in the previous 12 months on the basis of a ground of discrimination prohibited under international human rights law",
+   "check": "The official indicator refers to the previous 12 months and to grounds prohibited under human rights law; the record does not say whether the question matches.",
+   "rows": [
+    {
+     "country": "Mozambique",
+     "src": "JIPS/UN-HABITAT Pemba profiling 2025",
+     "fam": "JIPS and UN-Habitat urban profiling, Pemba",
+     "year": "2025",
+     "gv": "hh_type",
+     "g1": "IDPs in camps",
+     "g2": "Non-displaced",
+     "r": 6,
+     "h": 5,
+     "what": "Whether people experienced discrimination",
+     "vars": [
+      "S11Q2"
+     ],
+     "rule": "any \"Yes\" answer: 2 verbal abuse/threats/physical abuse, 3 denied services, 4 denied housing, 5 denied employment, 6 exclusion from community activities, 96 Yes, other",
+     "w": "my_weight",
+     "old": false,
+     "den": "all households (no missing)",
+     "lvl": "Household (one row per @_parent_index; the file is person-level with household answers repeated on every member row)",
+     "file": "UNHCR_MOZ_2025_PROFILING_data_main_v2.1.csv",
+     "gc": [
+      "1 = IDPs in Camps",
+      "2 = Non-displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       6.25,
+       5.1
+      ],
+      "pub": [
+       6,
+       5
+      ],
+      "n": [
+       495,
+       1484
+      ],
+      "note": "One respondent per household.",
+      "script": "unhcr"
+     },
+     "iso": "MOZ",
+     "id": "MOZ-10.3.1"
+    }
+   ]
+  },
+  {
+   "code": "11.1.1",
+   "name": "Overcrowding",
+   "numerator": "People in households with more than 3 persons per room",
+   "denominator": "All people in the group",
+   "priority": true,
+   "official": "Proportion of urban population living in slums, informal settlements or inadequate housing",
+   "check": "The official indicator is the urban population in slums or inadequate housing. Overcrowding is one of its components.",
+   "rows": [
+    {
+     "country": "Mozambique",
+     "src": "JIPS/UN-HABITAT Pemba profiling 2025",
+     "fam": "JIPS and UN-Habitat urban profiling, Pemba",
+     "year": "2025",
+     "gv": "hh_type",
+     "g1": "IDPs in camps",
+     "g2": "Non-displaced",
+     "r": 12,
+     "h": 2,
+     "what": "Household size and number of rooms",
+     "vars": [
+      "Calculated_HH_Size",
+      "S6Q4"
+     ],
+     "rule": "Calculated_HH_Size / S6Q4 > 3 (strictly more than 3 persons per room)",
+     "w": "my_weight",
+     "old": false,
+     "den": "households with at least one room reported (S6Q4 = 0 excluded: 12 camp, 1 non-displaced household)",
+     "lvl": "Household (one row per @_parent_index; the file is person-level with household answers repeated on every member row)",
+     "file": "UNHCR_MOZ_2025_PROFILING_data_main_v2.1.csv",
+     "gc": [
+      "1 = IDPs in Camps",
+      "2 = Non-displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       11.82,
+       1.68
+      ],
+      "pub": [
+       12,
+       2
+      ],
+      "n": [
+       483,
+       1483
+      ],
+      "note": "",
+      "script": "unhcr"
+     },
+     "iso": "MOZ",
+     "id": "MOZ-11.1.1"
+    },
+    {
+     "country": "Lebanon",
+     "src": "MICS 2011 Lebanon (Palestinians)",
+     "fam": "MICS, Palestinian camps and gatherings",
+     "year": "2011",
+     "gv": "",
+     "g1": "Palestinian refugees",
+     "g2": "",
+     "r": 19,
+     "h": null,
+     "what": "Household size and rooms used for sleeping",
+     "vars": [
+      "HH11",
+      "HC2"
+     ],
+     "rule": "HH11 / HC2 > 3 (household members per room used for sleeping, strictly more than 3)",
+     "w": "hhweight",
+     "old": true,
+     "den": "completed households with HC2 reported (HC2 = 99 'Missing' excluded, 71 households)",
+     "lvl": "Household",
+     "file": "hh.sav",
+     "gc": [
+      "whole sample (Palestinian refugees in Lebanon: camps and gatherings)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       18.92,
+       null
+      ],
+      "pub": [
+       19,
+       null
+      ],
+      "n": [
+       4676,
+       null
+      ],
+      "note": "Share of households. As a share of people it is 27%.",
+      "script": "dhs_mics"
+     },
+     "iso": "LBN",
+     "id": "LBN-11.1.1"
+    }
+   ]
+  },
+  {
+   "code": "16.1.4",
+   "name": "Feeling safe",
+   "numerator": "People who feel very or fairly safe",
+   "denominator": "All people in the group",
+   "priority": true,
+   "official": "Proportion of population that feel safe walking alone around the area they live after dark",
+   "check": "The official indicator asks about walking alone after dark. The Mozambique question asks about the daytime.",
+   "rows": [
+    {
+     "country": "Mozambique",
+     "src": "JIPS/UN-HABITAT Pemba profiling 2025",
+     "fam": "JIPS and UN-Habitat urban profiling, Pemba",
+     "year": "2025",
+     "gv": "hh_type",
+     "g1": "IDPs in camps",
+     "g2": "Non-displaced",
+     "r": 90,
+     "h": 98,
+     "what": "How safe people feel in their area during the day",
+     "vars": [
+      "S8Q2"
+     ],
+     "rule": "1 Very safe, 2 Fairly safe",
+     "w": "my_weight",
+     "old": false,
+     "den": "all households, including \"Don't know\" and \"Not applicable (never walks alone)\" (2 households in the non-displaced group, none in camps)",
+     "lvl": "Household (one row per @_parent_index; the file is person-level with household answers repeated on every member row)",
+     "file": "UNHCR_MOZ_2025_PROFILING_data_main_v2.1.csv",
+     "gc": [
+      "1 = IDPs in Camps",
+      "2 = Non-displaced Household"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       90.08,
+       98.28
+      ],
+      "pub": [
+       90,
+       98
+      ],
+      "n": [
+       495,
+       1484
+      ],
+      "note": "One respondent per household. The question is about the daytime.",
+      "script": "unhcr"
+     },
+     "iso": "MOZ",
+     "id": "MOZ-16.1.4"
+    }
+   ]
+  },
+  {
+   "code": "16.9.1",
+   "name": "Birth registration, under 5",
+   "numerator": "Children under 5 whose birth is registered",
+   "denominator": "All children under 5",
+   "priority": true,
+   "official": "Proportion of children under 5 years of age whose births have been registered with a civil authority, by age",
+   "check": "",
+   "rows": [
+    {
+     "country": "Pakistan",
+     "src": "UNHCR PAK FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2024",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 47,
+     "h": 87,
+     "what": "Whether the child has a birth certificate, and whether the birth is registered",
+     "vars": [
+      "HH_07a",
+      "HH_07b",
+      "agetouse"
+     ],
+     "rule": "Has a birth certificate, or the birth is registered with the civil authorities",
+     "w": "wgh_strata_spec",
+     "old": false,
+     "den": "Children under 5 with an answer to either question",
+     "lvl": "Household members",
+     "file": "UNHCR_PAK_2024_FDS_v2_data_roster.csv",
+     "gc": [
+      "Refugees",
+      "Host community"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       47.1,
+       86.9
+      ],
+      "pub": [
+       47,
+       87
+      ],
+      "n": [
+       5332,
+       1116
+      ],
+      "note": "Corrected on 23 November 2026, from 42% and 86%. The earlier value used the registration question alone and left out children with a birth certificate.",
+      "script": "fds"
+     },
+     "iso": "PAK",
+     "id": "PAK-16.9.1"
+    },
+    {
+     "country": "South Sudan",
+     "src": "UNHCR SSD FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2023",
+     "gv": "Intro_07_1",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 95,
+     "h": 57,
+     "what": "Whether the child has a birth certificate, and whether the birth is registered",
+     "vars": [
+      "HH_07a",
+      "HH_07b",
+      "ageYears"
+     ],
+     "rule": "Has a birth certificate, or the birth is registered with the civil authorities",
+     "w": "wgh_samp_resc_pop",
+     "old": false,
+     "den": "Children under 5 with an answer to either question",
+     "lvl": "Household members",
+     "file": "UNHCR_SSD_2023_FDS_data_roster.csv",
+     "gc": [
+      "Refugees",
+      "Host community North"
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       95.2,
+       57.2
+      ],
+      "pub": [
+       95,
+       57
+      ],
+      "n": [
+       2443,
+       1168
+      ],
+      "note": "Corrected on 23 November 2026, from 62% and 27%. The earlier value counted only the registration question, which this survey asks only when the child has no birth certificate.",
+      "script": "fds"
+     },
+     "iso": "SSD",
+     "id": "SSD-16.9.1"
+    },
+    {
+     "country": "Lebanon",
+     "src": "MICS 2011 Lebanon (Palestinians)",
+     "fam": "MICS, Palestinian camps and gatherings",
+     "year": "2011",
+     "gv": "",
+     "g1": "Palestinian refugees",
+     "g2": "",
+     "r": 98,
+     "h": null,
+     "what": "Whether each child's birth is registered",
+     "vars": [
+      "BR1",
+      "BR2"
+     ],
+     "rule": "BR1 = 1 (Yes, seen) or 2 (Yes, not seen): child has a birth certificate; BR2 = 1 (registered without certificate) NOT counted",
+     "w": "chweight",
+     "old": true,
+     "den": "children under 5 with a completed under-5 questionnaire (UF9=1)",
+     "lvl": "Person (child under 5)",
+     "file": "ch.sav",
+     "gc": [
+      "whole sample (Palestinian refugees in Lebanon: camps and gatherings)",
+      ""
+     ],
+     "v": {
+      "st": "ok",
+      "rc": [
+       97.82,
+       null
+      ],
+      "pub": [
+       98,
+       null
+      ],
+      "n": [
+       1916,
+       null
+      ],
+      "note": "Reproduced with birth certificate only. Certificate or registered, the usual definition, gives 99%.",
+      "script": "dhs_mics"
+     },
+     "iso": "LBN",
+     "id": "LBN-16.9.1"
+    },
+    {
+     "country": "Zambia",
+     "src": "UNHCR ZAM FDS",
+     "fam": "UNHCR Forced Displacement Survey",
+     "year": "2025",
+     "gv": "Intro_07",
+     "g1": "Refugees",
+     "g2": "Host community",
+     "r": 72,
+     "h": 24,
+     "what": "Whether the child has a birth certificate, and whether the birth is registered",
+     "vars": [
+      "HH_07a",
+      "HH_07b",
+      "agetouse"
+     ],
+     "rule": "Has a birth certificate, or the birth is registered with the civil authorities",
+     "den": "Children under 5 with an answer to either question",
+     "lvl": "Household members",
+     "file": "UNHCR_ZAM_2025_FDS_v2_data_roster.csv",
+     "w": "wgh_strata_spec",
+     "gc": [
+      "Refugees",
+      "Host Community"
+     ],
+     "old": false,
+     "v": {
+      "st": "new",
+      "rc": [
+       72.4,
+       24.1
+      ],
+      "pub": [
+       null,
+       null
+      ],
+      "n": [
+       1257,
+       645
+      ],
+      "note": "Not in the published values file. Calculated with the same script and definition as South Sudan and Pakistan.",
+      "script": "fds",
+      "third": {
+       "Former Refugees": [
+        37.9,
+        409
+       ]
+      }
+     },
+     "iso": "ZMB",
+     "id": "ZMB-16.9.1"
+    }
+   ]
+  }
+ ],
+ "variables": {
+  "South Sudan:Intro_07_1": {
+   "q": "Population group",
+   "cats": [
+    [
+     "1",
+     "Refugees"
+    ],
+    [
+     "2",
+     "Asylum-seekers"
+    ],
+    [
+     "3",
+     "Host community North"
+    ],
+    [
+     "4",
+     "Returnees"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f5s/f5s_V1",
+   "note": ""
+  },
+  "South Sudan:BD01": {
+   "q": "What is the main source of drinking water used by members of your household?",
+   "cats": [
+    [
+     "11",
+     "piped into dwelling"
+    ],
+    [
+     "12",
+     "piped to yard / plot"
+    ],
+    [
+     "13",
+     "piped to neighbour"
+    ],
+    [
+     "14",
+     "public tap / standpipe"
+    ],
+    [
+     "21",
+     "tube well / borehole / handpump"
+    ],
+    [
+     "31",
+     "protected well"
+    ],
+    [
+     "32",
+     "unprotected well"
+    ],
+    [
+     "41",
+     "protected spring"
+    ],
+    [
+     "42",
+     "unprotected spring"
+    ]
+   ],
+   "more": 9,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V588",
+   "note": ""
+  },
+  "South Sudan:SAN01": {
+   "q": "What kind of toilet facility do members of your household use most of the time?",
+   "cats": [
+    [
+     "11",
+     "flush to piped sewer system"
+    ],
+    [
+     "12",
+     "flush to septic tank"
+    ],
+    [
+     "13",
+     "flush to pit latrine"
+    ],
+    [
+     "14",
+     "flush to open drain"
+    ],
+    [
+     "18",
+     "flush to dk where"
+    ],
+    [
+     "21",
+     "ventilated improved pit latrine"
+    ],
+    [
+     "22",
+     "pit latrine with slab"
+    ],
+    [
+     "23",
+     "pit latrine without slab"
+    ],
+    [
+     "31",
+     "composting toilet"
+    ]
+   ],
+   "more": 4,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V650",
+   "note": ""
+  },
+  "South Sudan:HE01": {
+   "q": "What source of electricity is used most of the time in this household?",
+   "cats": [
+    [
+     "0",
+     "no electricity in household"
+    ],
+    [
+     "1",
+     "national grid connection from company"
+    ],
+    [
+     "2",
+     "local mini grid"
+    ],
+    [
+     "3",
+     "solar home system"
+    ],
+    [
+     "4",
+     "solar lantern"
+    ],
+    [
+     "5",
+     "electric generator"
+    ],
+    [
+     "6",
+     "rechargeable battery"
+    ],
+    [
+     "7",
+     "dry cell battery / torch"
+    ],
+    [
+     "96",
+     "other: specify"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V686",
+   "note": ""
+  },
+  "South Sudan:HH_07b": {
+   "q": "Has [name]'s birth been registered with the [civil authorities]?",
+   "cats": [
+    [
+     "1",
+     "yes"
+    ],
+    [
+     "2",
+     "no"
+    ],
+    [
+     "98",
+     "don't know"
+    ],
+    [
+     "99",
+     "refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f2s/f2s_V41",
+   "note": ""
+  },
+  "South Sudan:HH_Educ02a": {
+   "q": "[You/name] currently going school -If school holiday, about last school year",
+   "cats": [
+    [
+     "1",
+     "yes"
+    ],
+    [
+     "2",
+     "no"
+    ],
+    [
+     "98",
+     "don't know"
+    ],
+    [
+     "99",
+     "refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f2s/f2s_V90",
+   "note": ""
+  },
+  "South Sudan:ageYears": {
+   "q": "Age in completed years",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f2s/f2s_V13",
+   "note": ""
+  },
+  "South Sudan:wgh_samp_resc_pop": {
+   "q": "HH weight population restructured",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f2s/f2s_V143",
+   "note": ""
+  },
+  "South Sudan:Food_div1": {
+   "q": "Days most hh members ate cereals, grains, roots and tubers Rice(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1098",
+   "note": ""
+  },
+  "South Sudan:Food_div2": {
+   "q": "Days most hh members ate ulses/ legumes / nuts: beans, cowpeas (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1101",
+   "note": ""
+  },
+  "South Sudan:Food_div3": {
+   "q": "Days most hh members ate milk and other dairy products...(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1104",
+   "note": ""
+  },
+  "South Sudan:Food_div4": {
+   "q": "Days most hh members ate meat, fish and eggs...(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1107",
+   "note": ""
+  },
+  "South Sudan:Food_div5": {
+   "q": "Days most hh members ate vegetables and leaves: spinach, onion (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1122",
+   "note": ""
+  },
+  "South Sudan:Food_div6": {
+   "q": "Days most hh members ate fruits (Past7 days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1131",
+   "note": ""
+  },
+  "South Sudan:Food_div7": {
+   "q": "Days most hh members ate oil/fat/butter: vegetable oil, palm oil(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1137",
+   "note": ""
+  },
+  "South Sudan:Food_div8": {
+   "q": "Days most hh members ate sugar or sweet: sugar, honey, jam, cakes(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f1s/f1s_V1140",
+   "note": ""
+  },
+  "Pakistan:Intro_07": {
+   "q": "",
+   "cats": [
+    [
+     "1",
+     "Refugees"
+    ],
+    [
+     "2",
+     "Host community"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f5s/f5s_V4",
+   "note": ""
+  },
+  "Pakistan:BD01": {
+   "q": "What is the main source of drinking water used by members of your household?",
+   "cats": [
+    [
+     "11",
+     "PIPED INTO DWELLING"
+    ],
+    [
+     "12",
+     "PIPED TO YARD / PLOT"
+    ],
+    [
+     "13",
+     "PIPED TO NEIGHBOUR"
+    ],
+    [
+     "14",
+     "PUBLIC TAP / STANDPIPE"
+    ],
+    [
+     "21",
+     "TUBE WELL / BOREHOLE/HANDPUMP"
+    ],
+    [
+     "31",
+     "PROTECTED WELL"
+    ],
+    [
+     "32",
+     "UNPROTECTED WELL"
+    ],
+    [
+     "41",
+     "PROTECTED SPRING"
+    ],
+    [
+     "42",
+     "UNPROTECTED SPRING"
+    ]
+   ],
+   "more": 11,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V336",
+   "note": ""
+  },
+  "Pakistan:SAN01": {
+   "q": "What kind of toilet facility do members of your household use most of the time?",
+   "cats": [
+    [
+     "11",
+     "FLUSH/ POUR FLUSH TO PIPED SEWER SYSTEM"
+    ],
+    [
+     "12",
+     "FLUSH/ POUR FLUSH TO SEPTIC TANK"
+    ],
+    [
+     "13",
+     "FLUSH/ POUR FLUSH TO PIT LATRINE"
+    ],
+    [
+     "14",
+     "FLUSH/ POUR FLUSH TO OPEN DRAIN"
+    ],
+    [
+     "18",
+     "FLUSH/ POUR FLUSH TO DK WHERE"
+    ],
+    [
+     "21",
+     "VENTILATED IMPROVED PIT LATRINE"
+    ],
+    [
+     "22",
+     "PIT LATRINE WITH SLAB"
+    ],
+    [
+     "23",
+     "PIT LATRINE WITHOUT SLAB /  OPEN PIT"
+    ],
+    [
+     "31",
+     "COMPOSTING TOILET"
+    ]
+   ],
+   "more": 4,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V355",
+   "note": ""
+  },
+  "Pakistan:C070101": {
+   "q": "Proportion of households with access to electricity from TIER 1 or above",
+   "cats": [
+    [
+     "0",
+     "No"
+    ],
+    [
+     "1",
+     "Yes"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V4134",
+   "note": ""
+  },
+  "Pakistan:HH_07b": {
+   "q": "Has [name]'s birth been registered with the [civil authorities]?",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "98",
+     "Don't know"
+    ],
+    [
+     "99",
+     "Refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f2s/f2s_V65",
+   "note": ""
+  },
+  "Pakistan:agetouse": {
+   "q": "",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f2s/f2s_V8",
+   "note": ""
+  },
+  "Pakistan:wgh_strata_spec": {
+   "q": "Sampling Strata Specific Weights (HH & Roster)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f2s/f2s_V15",
+   "note": ""
+  },
+  "Pakistan:EMP01": {
+   "q": "Worked for someone else for pay (Past 7 days)",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V241",
+   "note": ""
+  },
+  "Pakistan:EMP02": {
+   "q": "Ran a business or other income-generating activity (Past 7 days)",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V242",
+   "note": ""
+  },
+  "Pakistan:EMP03": {
+   "q": "Helped in a family business of farm (Past 7 days)",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V243",
+   "note": ""
+  },
+  "Pakistan:EMP04": {
+   "q": "Had a paid job from which you were temporarily absent (Past 7 days)",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V244",
+   "note": ""
+  },
+  "Pakistan:EMP05": {
+   "q": "Had business/ in family business/farm - you were temporarily absent (Past 7 days",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V245",
+   "note": ""
+  },
+  "Pakistan:EMP25a": {
+   "q": "During the past 30 days, did you do anything to find a paid job?",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V295",
+   "note": ""
+  },
+  "Pakistan:EMP29": {
+   "q": "Could you start working within the next 14 days if you were offered a job?",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V300",
+   "note": ""
+  },
+  "Pakistan:Food11aa": {
+   "q": "Days most hh members ate cereals, grains, roots and tubers Rice(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3548",
+   "note": ""
+  },
+  "Pakistan:Food12a": {
+   "q": "Days most hh members ate ulses/ legumes / nuts: beans, cowpeas (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3551",
+   "note": ""
+  },
+  "Pakistan:Food13a": {
+   "q": "Days most hh members ate milk and other dairy products...(Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3554",
+   "note": ""
+  },
+  "Pakistan:Food14a": {
+   "q": "Days most hh members ate goat, beef, chicken, pork, blood, fish, … (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3557",
+   "note": ""
+  },
+  "Pakistan:Food15a": {
+   "q": "Days most hh members ate vegetables and leaves: spinach, onion (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3572",
+   "note": ""
+  },
+  "Pakistan:Food16a": {
+   "q": "Days most hh members ate fruits: banana, apple, lemon, mango, ... (Past7 days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3581",
+   "note": ""
+  },
+  "Pakistan:Food17a": {
+   "q": "Days most hh members ate oil/fat/butter: vegetable oil, palm oil... (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3587",
+   "note": ""
+  },
+  "Pakistan:Food18a": {
+   "q": "Days most hh members ate sugar or sweet: sugar, honey, jam, cake… (Past 7days)",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f1s/f1s_V3590",
+   "note": ""
+  },
+  "South Sudan:HH_07a": {
+   "q": "Does name have a birth certificate?",
+   "cats": [
+    [
+     "1",
+     "yes"
+    ],
+    [
+     "2",
+     "no"
+    ],
+    [
+     "98",
+     "don't know"
+    ],
+    [
+     "99",
+     "refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175/variable/f2s/f2s_V40",
+   "note": ""
+  },
+  "Pakistan:HH_07a": {
+   "q": "Does [name] have a birth certificate?",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "98",
+     "Don't know"
+    ],
+    [
+     "99",
+     "Refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f2s/f2s_V66",
+   "note": ""
+  },
+  "Pakistan:wgh_strata_spec_resp": {
+   "q": "Sampling Strata Specific Weights Random Respondent",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421/variable/f3s/f3s_V13",
+   "note": ""
+  },
+  "Zambia:Intro_07": {
+   "q": "Household category:",
+   "cats": [
+    [
+     "1",
+     "Refugees"
+    ],
+    [
+     "2",
+     "Host Community"
+    ],
+    [
+     "3",
+     "Former Refugees"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V4",
+   "note": ""
+  },
+  "Zambia:BD01": {
+   "q": "What is the main source of drinking water used by members of your household?",
+   "cats": [
+    [
+     "11",
+     "PIPED INTO DWELLING"
+    ],
+    [
+     "12",
+     "PIPED TO YARD / PLOT"
+    ],
+    [
+     "13",
+     "PIPED TO NEIGHBOUR"
+    ],
+    [
+     "14",
+     "PUBLIC TAP / STANDPIPE"
+    ],
+    [
+     "21",
+     "TUBE WELL / BOREHOLE/HANDPUMP"
+    ],
+    [
+     "31",
+     "PROTECTED WELL"
+    ],
+    [
+     "32",
+     "UNPROTECTED WELL"
+    ],
+    [
+     "41",
+     "PROTECTED SPRING"
+    ],
+    [
+     "42",
+     "UNPROTECTED SPRING"
+    ]
+   ],
+   "more": 11,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V976",
+   "note": "The answer codes are not in the Zambia files. Shown from the Pakistan survey, which uses the same code list; the Zambia values were calculated with these codes and reproduce the published figures."
+  },
+  "Zambia:SAN01": {
+   "q": "What kind of toilet facility do members of your household use most of the time?",
+   "cats": [
+    [
+     "11",
+     "FLUSH/ POUR FLUSH TO PIPED SEWER SYSTEM"
+    ],
+    [
+     "12",
+     "FLUSH/ POUR FLUSH TO SEPTIC TANK"
+    ],
+    [
+     "13",
+     "FLUSH/ POUR FLUSH TO PIT LATRINE"
+    ],
+    [
+     "14",
+     "FLUSH/ POUR FLUSH TO OPEN DRAIN"
+    ],
+    [
+     "18",
+     "FLUSH/ POUR FLUSH TO DK WHERE"
+    ],
+    [
+     "21",
+     "VENTILATED IMPROVED PIT LATRINE"
+    ],
+    [
+     "22",
+     "PIT LATRINE WITH SLAB"
+    ],
+    [
+     "23",
+     "PIT LATRINE WITHOUT SLAB /  OPEN PIT"
+    ],
+    [
+     "31",
+     "COMPOSTING TOILET"
+    ]
+   ],
+   "more": 4,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1018",
+   "note": "The answer codes are not in the Zambia files. Shown from the Pakistan survey, which uses the same code list; the Zambia values were calculated with these codes and reproduce the published figures."
+  },
+  "Zambia:C070101": {
+   "q": "Proportion of households with access to electricity from TIER 1 or above",
+   "cats": [
+    [
+     "1",
+     "No"
+    ],
+    [
+     "0",
+     "Yes"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V2651",
+   "note": ""
+  },
+  "Zambia:HH_07a": {
+   "q": "[Do you/does name] have a birth certificate?",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "98",
+     "Don't know"
+    ],
+    [
+     "99",
+     "Refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f2s/f2s_V90",
+   "note": "Answer codes from the value labels file of the dataset."
+  },
+  "Zambia:HH_07b": {
+   "q": "Has [your/name]’s birth been registered with the Department of National Registration Passport and Citizenship (DNRPC) or the Ku ma REG?",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "98",
+     "Don't know"
+    ],
+    [
+     "99",
+     "Refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f2s/f2s_V89",
+   "note": "Answer codes from the value labels file of the dataset."
+  },
+  "Zambia:HH_Educ02a": {
+   "q": "[Are you/Is name] currently going to school?  If it is school holiday between two school years, tell us about the last school year.",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "98",
+     "Don't know"
+    ],
+    [
+     "99",
+     "Refuse to answer"
+    ]
+   ],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f2s/f2s_V115",
+   "note": "Answer codes from the value labels file of the dataset."
+  },
+  "Zambia:agetouse": {
+   "q": "",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f2s/f2s_V4",
+   "note": ""
+  },
+  "Zambia:wgh_strata_spec": {
+   "q": "Sampling Strata Specific Weights",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V10",
+   "note": ""
+  },
+  "Zambia:Food11aa": {
+   "q": "How many days over the past 7 days, did most members of your household, more than half of them, eat any of the following food: Cereals, grains, roots and tubers Rice, pasta, bread, sorghum, millet, maize, potato, yam, cassava, white sweet potat",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1948",
+   "note": ""
+  },
+  "Zambia:Food12a": {
+   "q": "How many days over the past 7 days, did most members of your household, more than half of them, eat any of the following food:    Pulses/ legumes / nuts: beans, cowpeas, peanuts, lentils, nut, soy, pigeon pea and / or other nuts",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1951",
+   "note": ""
+  },
+  "Zambia:Food13a": {
+   "q": "And what about:    Milk and other dairy products: fresh milk / sour, yogurt, cheese, other dairy products. Exclude margarine / butter or small amounts of milk for tea / coffee.",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1954",
+   "note": ""
+  },
+  "Zambia:Food14a": {
+   "q": "And what about:    Meat, fish and eggs:  goat, beef, chicken, pork, blood, fish, including canned tuna, escargot, and / or other seafood, eggs. Report ony meat and fish consumed in large quantities and not as a condiment.",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1957",
+   "note": ""
+  },
+  "Zambia:Food15a": {
+   "q": "And what about: Vegetables and leaves: spinach, onion, tomatoes, carrots, peppers, green beans, lettuce, rape, cabbage, bean leaves, pumpkin leaves, cassava leaves, etc",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1972",
+   "note": ""
+  },
+  "Zambia:Food16a": {
+   "q": "And what about: Fruits: banana, apple, lemon, mango, papaya,  guava, oranges, wild fruit, etc",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1981",
+   "note": ""
+  },
+  "Zambia:Food17a": {
+   "q": "How many days over the past 7 days, did most members of your household, more than half of them, eat any of the following food:    Oil / fat / butter: vegetable oil, palm oil, shea butter, margarine, other fats / oil",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1987",
+   "note": ""
+  },
+  "Zambia:Food18a": {
+   "q": "And what about: Sugar, or sweet: sugar, honey, jam, cakes, candy, cookies, pastries, cakes and other sweet, for example sugary drinks.",
+   "cats": [],
+   "more": 0,
+   "src": "UNHCR Microdata Library data dictionary",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1423/variable/f1s/f1s_V1990",
+   "note": ""
+  },
+  "Malawi:hv206": {
+   "q": "has electricity",
+   "cats": [
+    [
+     "0",
+     "no"
+    ],
+    [
+     "1",
+     "yes"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (MWHR81FL.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Malawi:hv121": {
+   "q": "member attended school during current school year",
+   "cats": [
+    [
+     "0",
+     "no"
+    ],
+    [
+     "1",
+     "currently attending"
+    ],
+    [
+     "2",
+     "attended at some time"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (MWPR81FL.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Malawi:hc70": {
+   "q": "height/age standard deviation (new who)",
+   "cats": [
+    [
+     "9996",
+     "height out of plausible limits"
+    ],
+    [
+     "9997",
+     "age in days out of plausible limits"
+    ],
+    [
+     "9998",
+     "flagged cases"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (MWPR81FL.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:WS1": {
+   "q": "Main source of drinking water",
+   "cats": [
+    [
+     "11",
+     "Piped into dwelling"
+    ],
+    [
+     "12",
+     "Piped into compound, yard or plot"
+    ],
+    [
+     "13",
+     "Piped to neighbour"
+    ],
+    [
+     "14",
+     "Public tap / standpipe"
+    ],
+    [
+     "21",
+     "Tube well, Borehole"
+    ],
+    [
+     "31",
+     "Protected well"
+    ],
+    [
+     "32",
+     "Unprotected well"
+    ],
+    [
+     "41",
+     "Protected spring"
+    ],
+    [
+     "42",
+     "Unprotected spring"
+    ],
+    [
+     "51",
+     "Rainwater collection"
+    ],
+    [
+     "61",
+     "Tanker-truck"
+    ],
+    [
+     "71",
+     "Cart with small tank / drum"
+    ]
+   ],
+   "more": 4,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:WS8": {
+   "q": "Type of toilet facility",
+   "cats": [
+    [
+     "11",
+     "Flush to piped sewer system"
+    ],
+    [
+     "12",
+     "Flush to septic tank"
+    ],
+    [
+     "13",
+     "Flush to pit (latrine)"
+    ],
+    [
+     "14",
+     "Flush to somewhere else"
+    ],
+    [
+     "15",
+     "Flush to unknown place / Not sure / DK where"
+    ],
+    [
+     "21",
+     "Ventilated Improved Pit latrine (VIP)"
+    ],
+    [
+     "22",
+     "Pit latrine with slab"
+    ],
+    [
+     "23",
+     "Pit latrine without slab / Open pit"
+    ],
+    [
+     "41",
+     "Bucket"
+    ],
+    [
+     "51",
+     "Hanging toilet, Hanging latrine"
+    ],
+    [
+     "95",
+     "No facility, Bush, Field"
+    ],
+    [
+     "96",
+     "Other"
+    ]
+   ],
+   "more": 1,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:HC8A": {
+   "q": "Electricity",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "9",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:ED5": {
+   "q": "Attended school during current school year (2010-2011)",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "9",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hl.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:BR1": {
+   "q": "Birth certificate",
+   "cats": [
+    [
+     "1",
+     "Yes, seen"
+    ],
+    [
+     "2",
+     "Yes, not seen"
+    ],
+    [
+     "3",
+     "No"
+    ],
+    [
+     "8",
+     "DK"
+    ],
+    [
+     "9",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (ch.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:BR2": {
+   "q": "Birth registered",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "8",
+     "DK"
+    ],
+    [
+     "9",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (ch.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:hhweight": {
+   "q": "Household sample weight",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Cameroon:rCSI_LEVEL": {
+   "q": "rCSI_LEVEL: reduced Coping Strategy Index level",
+   "cats": [
+    [
+     "1",
+     "0-3: Low"
+    ],
+    [
+     "2",
+     "4-18: Medium"
+    ],
+    [
+     "3",
+     "19+: High"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (Variables_List.xlsx (sheets Households_File_Var_List / Households_File_Var_Values), 2024 round)",
+   "url": "",
+   "note": ""
+  },
+  "Cameroon:HOUSEHOLD_STATUS": {
+   "q": "Household status/Statut du ménage",
+   "cats": [
+    [
+     "1",
+     "Internally Displaced (IDP) Household, Ménage déplacé Interne (PDI)"
+    ],
+    [
+     "2",
+     "Non-Displaced Household, Ménage non-déplacé"
+    ],
+    [
+     "3",
+     "All household members are visitors, Tous les membres de ce ménage sont des visiteurs"
+    ],
+    [
+     "4",
+     "Neither an IDP nor a non-displaced, Ni PDI ni non-déplacé"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (Variables_List.xlsx (sheets Households_File_Var_List / Households_File_Var_Values), 2024 round)",
+   "url": "",
+   "note": ""
+  },
+  "Cameroon:WEIGHT_FINAL": {
+   "q": "WEIGHT_FINAL: Respondent final weight / Poids final du repondant",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (Variables_List.xlsx (sheets Households_File_Var_List / Households_File_Var_Values), 2024 round)",
+   "url": "",
+   "note": ""
+  },
+  "Cameroon:AEQ0": {
+   "q": "AEQ0 :  Do you have access to electricity from the public distribution network (SONEL, ENEO) in your home?",
+   "cats": [
+    [
+     "",
+     "Yes"
+    ],
+    [
+     "",
+     "No"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_CMR_2025_PROFILING_labels_household_v2.1.csv inside CMR_PROFILING_2025_round2_anon.zip; the CSV stores answer labels as text, numeric codes not read)",
+   "url": "",
+   "note": ""
+  },
+  "Cameroon:HOUSEHOLD_STATUS_SR": {
+   "q": "Household status/Statut du ménage",
+   "cats": [
+    [
+     "",
+     "Non-Displaced Household, Ménage non-déplacé"
+    ],
+    [
+     "",
+     "Internally Displaced (IDP) Household, Ménage déplacé Interne (PDI)"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_CMR_2025_PROFILING_labels_household_v2.1.csv inside CMR_PROFILING_2025_round2_anon.zip; the CSV stores answer labels as text, numeric codes not read)",
+   "url": "",
+   "note": ""
+  },
+  "DR Congo:s06q15_WaterSource": {
+   "q": "HOUSE: Primary source of drinking water for the household",
+   "cats": [
+    [
+     "1",
+     "Facuet in the dwelling"
+    ],
+    [
+     "2",
+     "Faucet in yard/parcel"
+    ],
+    [
+     "3",
+     "Public faucet/water fountain"
+    ],
+    [
+     "4",
+     "Faucet at neighbour's house"
+    ],
+    [
+     "5",
+     "Pumped well or borehole"
+    ],
+    [
+     "6",
+     "Protected well"
+    ],
+    [
+     "7",
+     "Unprotected well"
+    ],
+    [
+     "8",
+     "Protected spring"
+    ],
+    [
+     "9",
+     "Unprotected spring"
+    ],
+    [
+     "10",
+     "Rainwater"
+    ],
+    [
+     "11",
+     "Truck with tank"
+    ],
+    [
+     "12",
+     "Cart with small tank/barrel"
+    ]
+   ],
+   "more": 3,
+   "src": "Label stored in the survey file (UNHCR_COD_2023_KASAI_labels_household_v2.1.csv (label); value labels from the .dta)",
+   "url": "",
+   "note": ""
+  },
+  "DR Congo:s06q25_Toilet": {
+   "q": "HOUSE: Types of sanitary facilities household uses",
+   "cats": [
+    [
+     "1",
+     "Manual fluss / Flush"
+    ],
+    [
+     "2",
+     "Flush connected to a sewage system/septic tank/cistern"
+    ],
+    [
+     "3",
+     "Cistern"
+    ],
+    [
+     "4",
+     "Composting toilet"
+    ],
+    [
+     "5",
+     "Bucket/Tin"
+    ],
+    [
+     "6",
+     "Hanging latrine/toilette"
+    ],
+    [
+     "7",
+     "No toilet/nature"
+    ],
+    [
+     "8",
+     "Open hole"
+    ],
+    [
+     "9",
+     "Other (specify)"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_COD_2023_KASAI_labels_household_v2.1.csv (label); value labels from the .dta)",
+   "url": "",
+   "note": ""
+  },
+  "DR Congo:s00q0_HHtype_HHH": {
+   "q": "ADMIN: Host, IDP, retIDP, repatref (from survey, based on HHH)",
+   "cats": [
+    [
+     "1",
+     "Host community"
+    ],
+    [
+     "2",
+     "IDP"
+    ],
+    [
+     "3",
+     "Returned IDP"
+    ],
+    [
+     "4",
+     "Repatriated refugee"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_COD_2023_KASAI_labels_household_v2.1.csv (label); value labels from the .dta)",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S6Q5": {
+   "q": "S6Q5 : What documentation do you have to prove onwership?",
+   "cats": [
+    [
+     "1",
+     "DUAT single / legal title"
+    ],
+    [
+     "2",
+     "DUAT collective"
+    ],
+    [
+     "3",
+     "Owners certificate (declaration de compra)"
+    ],
+    [
+     "4",
+     "Verbal/writen certificate for long-term use or lease (customary law)"
+    ],
+    [
+     "5",
+     "No title/arrangement"
+    ],
+    [
+     "96",
+     "Other"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S6Q2": {
+   "q": "S6Q2 : Who owns the house that your household lives in?",
+   "cats": [
+    [
+     "1",
+     "Own"
+    ],
+    [
+     "2",
+     "Rented"
+    ],
+    [
+     "3",
+     "Granted"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S6Q4": {
+   "q": "S6Q4 : How many rooms does your house have? (excluding kitchen and bathroom, including living room)",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:Calculated_HH_Size": {
+   "q": "HH size",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S7Q11": {
+   "q": "S7Q11 : Do you have access to electricity in your home?",
+   "cats": [
+    [
+     "1",
+     "Yes, public electricity grid"
+    ],
+    [
+     "2",
+     "Yes, generator/solar"
+    ],
+    [
+     "3",
+     "No, access to electricity"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S7Q7": {
+   "q": "S7Q7 : What is the main source of water for drinking?",
+   "cats": [
+    [
+     "1",
+     "Piped water into inside the house"
+    ],
+    [
+     "2",
+     "Piped water in yard/plot"
+    ],
+    [
+     "3",
+     "Public Tap/standpipe"
+    ],
+    [
+     "4",
+     "Piped water in neighbor's House"
+    ],
+    [
+     "5",
+     "Protected well"
+    ],
+    [
+     "6",
+     "Unprotected well"
+    ],
+    [
+     "7",
+     "Borehole with pump"
+    ],
+    [
+     "8",
+     "River/dam/lake/ponds/stream/canal/++"
+    ],
+    [
+     "9",
+     "Rainwater"
+    ],
+    [
+     "10",
+     "Tanker truck/cistern water"
+    ],
+    [
+     "11",
+     "Bottled water"
+    ],
+    [
+     "96",
+     "Other"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S7Q8": {
+   "q": "S7Q8 : How long does it take to go there, get water, and come back?",
+   "cats": [
+    [
+     "1",
+     "Less than 30 minutes"
+    ],
+    [
+     "2",
+     "Morethen 30 minutes"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S8Q2": {
+   "q": "S8Q2 : How safe do you and the members of your household feel walking alone in your neighborhood during the day?",
+   "cats": [
+    [
+     "1",
+     "Very safe"
+    ],
+    [
+     "2",
+     "Fairly safe"
+    ],
+    [
+     "3",
+     "Not safe"
+    ],
+    [
+     "4",
+     "Very dangerous (risk to life)"
+    ],
+    [
+     "5",
+     "Not applicable (never walks alone)"
+    ],
+    [
+     "99",
+     "Don’t know"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:S11Q2": {
+   "q": "S11Q2 : In the last 12 months, have you personally experienced any discrimination or harassment?",
+   "cats": [
+    [
+     "1",
+     "No"
+    ],
+    [
+     "2",
+     "Yes, verbal abuse, threats, or physical abuse"
+    ],
+    [
+     "3",
+     "Yes, denied access to services (health, education, etc.)"
+    ],
+    [
+     "4",
+     "Yes, denied access to housing or shelter"
+    ],
+    [
+     "5",
+     "Yes, denied access to employment or livelihood opportunities"
+    ],
+    [
+     "6",
+     "Yes, exclusion from community activities or decision-making"
+    ],
+    [
+     "96",
+     "Yes, other"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:hh_type": {
+   "q": "IDPs in camps, host, or non-displaced",
+   "cats": [
+    [
+     "1",
+     "IDPs in Camps"
+    ],
+    [
+     "2",
+     "Non-displaced Household"
+    ],
+    [
+     "3",
+     "IDPs in HC"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Mozambique:my_weight": {
+   "q": "Weights",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (UNHCR_MOZ_2025_PROFILING_labels_main_v2.1.csv (label); answer codes from MOZ_2025_PROFILING_ANON.sav metadata (the CSV stores labels as text))",
+   "url": "",
+   "note": ""
+  },
+  "Kenya:e09": {
+   "q": "Main source of drinking water",
+   "cats": [
+    [
+     "1",
+     "Pond"
+    ],
+    [
+     "2",
+     "Dam"
+    ],
+    [
+     "3",
+     "Lake"
+    ],
+    [
+     "4",
+     "Stream/ River"
+    ],
+    [
+     "5",
+     "Protected Spring"
+    ],
+    [
+     "6",
+     "Unprotected Spring"
+    ],
+    [
+     "7",
+     "Protected Well"
+    ],
+    [
+     "8",
+     "Unprotected Well"
+    ],
+    [
+     "9",
+     "Borehole/Tube well"
+    ],
+    [
+     "10",
+     "Piped into dwelling"
+    ],
+    [
+     "11",
+     "Piped  to yard/plot"
+    ],
+    [
+     "12",
+     "Bottled water"
+    ]
+   ],
+   "more": 3,
+   "src": "Label stored in the survey file (hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Kenya:e10": {
+   "q": "Toilet facility",
+   "cats": [
+    [
+     "1",
+     "Flush to Main Sewer"
+    ],
+    [
+     "2",
+     "Flush to Septic tank"
+    ],
+    [
+     "3",
+     "Flush to Cess pool"
+    ],
+    [
+     "4",
+     "VIP Pit Latrin"
+    ],
+    [
+     "5",
+     "Pit latrine covered"
+    ],
+    [
+     "6",
+     "Pit Latrine uncovered"
+    ],
+    [
+     "7",
+     "Bucket latrine"
+    ],
+    [
+     "8",
+     "Open"
+    ],
+    [
+     "10",
+     "Flush to Bio-septic tank"
+    ],
+    [
+     "96",
+     "Other"
+    ],
+    [
+     "a",
+     "Don't know"
+    ],
+    [
+     "b",
+     "Refused to answer"
+    ]
+   ],
+   "more": 3,
+   "src": "Label stored in the survey file (hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Kenya:e11": {
+   "q": "Main source of energy for lighting",
+   "cats": [
+    [
+     "1",
+     "Electricity"
+    ],
+    [
+     "2",
+     "Paraffin Pressure lamp"
+    ],
+    [
+     "3",
+     "Paraffin Lantern"
+    ],
+    [
+     "4",
+     "Paraffin Tin lamp"
+    ],
+    [
+     "5",
+     "Gas Lamp"
+    ],
+    [
+     "6",
+     "Fuel wood"
+    ],
+    [
+     "7",
+     "Solar"
+    ],
+    [
+     "8",
+     "Torch/Spotlight-Solar Charged"
+    ],
+    [
+     "9",
+     "Torch/Spot light-Dry cells"
+    ],
+    [
+     "10",
+     "Candle"
+    ],
+    [
+     "11",
+     "Battery(Car/Charged)"
+    ],
+    [
+     "12",
+     "Generator (Diesel/Petrol)"
+    ]
+   ],
+   "more": 3,
+   "src": "Label stored in the survey file (hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Kenya:electricity": {
+   "q": "Household has access to electricity",
+   "cats": [
+    [
+     "0",
+     "No"
+    ],
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "a",
+     "Don't know"
+    ],
+    [
+     "b",
+     "Refused"
+    ],
+    [
+     "c",
+     "Outlier set to missing"
+    ],
+    [
+     "z",
+     "Not applicable/administered"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Kenya:sample": {
+   "q": "Refugee/Nationals sample",
+   "cats": [
+    [
+     "0",
+     "Nationals"
+    ],
+    [
+     "1",
+     "Refugees"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Kenya:weight": {
+   "q": "Sampling weight",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Somalia:drink_water": {
+   "q": "D.3 What is the main source of drinking water for the household?",
+   "cats": [
+    [
+     "1",
+     "Piped water into the home"
+    ],
+    [
+     "2",
+     "Piped water into compound"
+    ],
+    [
+     "3",
+     "Public tap"
+    ],
+    [
+     "4",
+     "Tubewell/borehole"
+    ],
+    [
+     "5",
+     "Protected dug well"
+    ],
+    [
+     "6",
+     "Unprotected dug well"
+    ],
+    [
+     "7",
+     "Protected spring"
+    ],
+    [
+     "8",
+     "Unprotected spring"
+    ],
+    [
+     "9",
+     "Rainwater collection"
+    ],
+    [
+     "10",
+     "Bottled water"
+    ],
+    [
+     "11",
+     "Cart with small tank/drum"
+    ],
+    [
+     "12",
+     "Tanker-truck"
+    ]
+   ],
+   "more": 2,
+   "src": "Label stored in the survey file (Output hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Somalia:toilet_type": {
+   "q": "D.9 What type of toilet does your household use?",
+   "cats": [
+    [
+     "1",
+     "Water closet (flush)"
+    ],
+    [
+     "2",
+     "Pit latrine"
+    ],
+    [
+     "3",
+     "Public toilet"
+    ],
+    [
+     "4",
+     "Open space"
+    ],
+    [
+     "1000",
+     "Other"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (Output hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Somalia:ind": {
+   "q": "Indicator: Mogadishu, Other Urban, Rural, IDP Settlements",
+   "cats": [
+    [
+     "1",
+     "Mogadishu"
+    ],
+    [
+     "2",
+     "Other Urban"
+    ],
+    [
+     "3",
+     "Rural"
+    ],
+    [
+     "4",
+     "IDP Settlements"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (Output hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Somalia:weight": {
+   "q": "Household weight (unadjusted)",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (Output hh.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Bangladesh:fs_fewer_meals_r3": {
+   "q": "Eat fewer meals than usual or skip meals?",
+   "cats": [
+    [
+     "-97",
+     "Refused"
+    ],
+    [
+     "0",
+     "No"
+    ],
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "r",
+     "refused"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (cbps_tracking_r3_basic needs.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Bangladesh:settlement_type": {
+   "q": "Settlement type:",
+   "cats": [
+    [
+     "1",
+     "Host"
+    ],
+    [
+     "2",
+     "Refugee camp"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (cbps_tracking_r3_basic needs.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Bangladesh:hh_weight_r3": {
+   "q": "COVID subsample HH weight after adjustments",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (cbps_tracking_r3_basic needs.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Ecuador:u04_01": {
+   "q": "4.01 ...últimos 30 días, su hogar se quedó sin alimentos?",
+   "cats": [
+    [
+     "1",
+     "si"
+    ],
+    [
+     "2",
+     "no"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (593_ph2w1_venezcasos_library.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Ecuador:venez": {
+   "q": "Pais de nacimiento = Venezuela",
+   "cats": [
+    [
+     "1",
+     "Si"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (593_ph2w1_venezcasos_library.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Nigeria:B_4_3_hhm_edu_current": {
+   "q": "B.4.3 Does %rostertitle% currently attend school or college?",
+   "cats": [
+    [
+     "0",
+     "No"
+    ],
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "a",
+     "Don't know"
+    ],
+    [
+     "b",
+     "Refused to respond"
+    ],
+    [
+     "z",
+     "Not Applicable"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (1_cleanoutput/hhm.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Nigeria:B_1_1_hhm_age": {
+   "q": "B.1.1 What is the age in completed years?",
+   "cats": [
+    [
+     "a",
+     "Don't know"
+    ],
+    [
+     "b",
+     "Refused to respond"
+    ],
+    [
+     "z",
+     "Not Applicable"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (1_cleanoutput/hhm.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Nigeria:migr_idp": {
+   "q": "Is this an IDP or host community household?",
+   "cats": [
+    [
+     "0",
+     "Host community"
+    ],
+    [
+     "1",
+     "IDP"
+    ],
+    [
+     "a",
+     "Don't know"
+    ],
+    [
+     "b",
+     "Refused to respond"
+    ],
+    [
+     "z",
+     "Not Applicable"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (1_cleanoutput/hhm.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Nigeria:weight": {
+   "q": "",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (1_cleanoutput/hhm.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Malawi:shcamps": {
+   "q": "refugee camps",
+   "cats": [
+    [
+     "0",
+     "no"
+    ],
+    [
+     "1",
+     "yes"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (MWHR81FL.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Malawi:hv105": {
+   "q": "age of household members",
+   "cats": [
+    [
+     "95",
+     "95+"
+    ],
+    [
+     "98",
+     "don't know"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (MWPR81FL.dta)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:WS9": {
+   "q": "Toilet facility shared",
+   "cats": [
+    [
+     "1",
+     "Yes"
+    ],
+    [
+     "2",
+     "No"
+    ],
+    [
+     "9",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:HC2": {
+   "q": "Number of rooms used for sleeping",
+   "cats": [
+    [
+     "99",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:HH11": {
+   "q": "Number of HH members",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (hh.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:HL6": {
+   "q": "Age",
+   "cats": [
+    [
+     "95",
+     "95+"
+    ],
+    [
+     "98",
+     "DK"
+    ],
+    [
+     "99",
+     "Missing"
+    ]
+   ],
+   "more": 0,
+   "src": "Label stored in the survey file (hl.sav)",
+   "url": "",
+   "note": ""
+  },
+  "Lebanon:chweight": {
+   "q": "Children sample weight",
+   "cats": [],
+   "more": 0,
+   "src": "Label stored in the survey file (ch.sav)",
+   "url": "",
+   "note": ""
+  }
+ }
+}
