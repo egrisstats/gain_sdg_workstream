@@ -258,6 +258,14 @@ def build_calculated():
                 ' · <a href="%s" target="_blank" rel="noopener">Open the report ↗</a>' % E(r["url"]) if r.get("url") else ""))
         reps.append('<section class="ctry" id="rep-%s"><h2>%s</h2><p class="note">%s from published reports</p>%s</section>' % (
             E(by[c][0]["iso"]), E(c), plural(len(by[c]), "value", "values"), "\n".join(cards)))
+    DS = J("sdg_datasets.json")["datasets"]
+    ids = {r["id"] for r in rows}
+    ds_table = '<div class="tw"><table class="snt"><tr><th>Country</th><th>Survey</th><th>Year</th><th>Indicators</th><th>Where to get it</th></tr>%s</table></div>' % "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            E(d["country"]), E(d["survey"]), E(d["year"]),
+            ", ".join('<a href="#%s-%s" style="color:var(--accent)">%s</a>' % (E(d["iso"]), E(c), E(c)) if "%s-%s" % (d["iso"], c) in ids else E(c) for c in d["indicators"]),
+            '%s · <a href="%s" target="_blank" rel="noopener" style="color:var(--accent)">Request or download ↗</a><br><span class="mono">%s</span>' % (E(d["holder"]), E(d["url"]), E(d["access"])) if d["holder"]
+            else '<i class="pill tbc">To confirm</i> Holder and link still to add') for d in sorted(DS, key=lambda d: d["country"]))
     body = hero("How each value was calculated",
                 "<b>%d values</b> were calculated from survey files. Each one was calculated again from the file as a check, and the result is shown beside it. "
                 "<b>%d values</b> were read from published reports, and each is shown with the page it came from." % (len(rows), len(reports)),
@@ -277,6 +285,11 @@ def build_calculated():
   <p class="plain">This is the script that was run on the three Forced Displacement Survey files. It reads the licensed files from a local folder and writes percentages only. <a href="tools/fds_values.py">Open the file</a>.</p>
   <details><summary>Show the script</summary><pre class="syn">%s</pre></details>
 
+  <h2 id="datasets">The survey datasets behind the calculated values</h2>
+  <p class="note">%d datasets · where to get each</p>
+  <p class="plain">These are the survey files the values above were calculated from. This site holds none of them: each is requested from its holder.</p>
+  %s
+
   <h2 id="reports">Read from published reports</h2>
   <p class="note">%d values · %d countries</p>
   <p class="plain">These values were read from the published report, not calculated from a survey file. The page image is the one the value was read from. %d of the %d are on the map; the others are still being matched with it.</p>
@@ -285,7 +298,7 @@ def build_calculated():
 """ % (len(calc["indicators"]),
        "".join('<a href="#i-%s">%s%s · %s</a>' % (E(i["code"]), E(i["code"]), " ◆" if i["priority"] else "", E(i["name"])) for i in sorted(calc["indicators"], key=lambda i: order(i["code"]))),
        "%d of the %d values are on the map. %d are from surveys before 2018, outside the map's time scope, and %d are new and not on the map yet." % (calc_on, len(rows), n_old, st("new")),
-       "\n".join(secs), E(script), len(reports), len(by), rep_on, len(reports),
+       "\n".join(secs), E(script), len(DS), ds_table, len(reports), len(by), rep_on, len(reports),
        "".join('<a href="#rep-%s">%s · %d</a>' % (E(by[c][0]["iso"]), E(c), len(by[c])) for c in sorted(by)), "\n".join(reps))
     open(P("calculated.html"), "w", encoding="utf-8").write(page(
         "How each value was calculated",

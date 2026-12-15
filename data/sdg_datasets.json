@@ -1,0 +1,203 @@
+{
+ "datasets": [
+  {
+   "country": "Lebanon",
+   "iso": "LBN",
+   "source": "MICS 2011 Lebanon (Palestinians)",
+   "survey": "MICS, Palestinian camps and gatherings",
+   "year": "2011",
+   "indicators": [
+    "6.1.1",
+    "6.2.1",
+    "7.1.1",
+    "4.1.2",
+    "11.1.1",
+    "16.9.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Mozambique",
+   "iso": "MOZ",
+   "source": "JIPS/UN-HABITAT Pemba profiling 2025",
+   "survey": "JIPS and UN-Habitat urban profiling, Pemba",
+   "year": "2025",
+   "indicators": [
+    "1.4.2",
+    "11.1.1",
+    "7.1.1",
+    "6.1.1",
+    "16.1.4",
+    "10.3.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Pakistan",
+   "iso": "PAK",
+   "source": "UNHCR PAK FDS",
+   "survey": "UNHCR Forced Displacement Survey",
+   "year": "2024",
+   "indicators": [
+    "2.1.2",
+    "6.1.1",
+    "6.2.1",
+    "8.5.2",
+    "16.9.1",
+    "7.1.1"
+   ],
+   "holder": "UNHCR Microdata Library",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1421",
+   "access": "licensed access, requested from the holder"
+  },
+  {
+   "country": "South Sudan",
+   "iso": "SSD",
+   "source": "UNHCR SSD FDS",
+   "survey": "UNHCR Forced Displacement Survey",
+   "year": "2023",
+   "indicators": [
+    "2.1.2",
+    "6.1.1",
+    "6.2.1",
+    "16.9.1",
+    "4.1.2",
+    "7.1.1"
+   ],
+   "holder": "UNHCR Microdata Library",
+   "url": "https://microdata.unhcr.org/index.php/catalog/1175",
+   "access": "licensed access, requested from the holder"
+  },
+  {
+   "country": "Zambia",
+   "iso": "ZMB",
+   "source": "UNHCR ZAM FDS",
+   "survey": "UNHCR Forced Displacement Survey",
+   "year": "2025",
+   "indicators": [
+    "2.1.2",
+    "6.1.1",
+    "6.2.1",
+    "7.1.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Kenya",
+   "iso": "KEN",
+   "source": "WB-UNHCR KEN RHHS",
+   "survey": "World Bank and UNHCR refugee and host household survey",
+   "year": "2021",
+   "indicators": [
+    "6.1.1",
+    "6.2.1",
+    "7.1.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Malawi",
+   "iso": "MWI",
+   "source": "Malawi DHS 2024",
+   "survey": "Demographic and Health Survey",
+   "year": "2024",
+   "indicators": [
+    "7.1.1",
+    "4.1.2",
+    "2.2.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Cameroon",
+   "iso": "CMR",
+   "source": "UNHCR CMR Profiling",
+   "survey": "UNHCR profiling survey",
+   "year": "2024",
+   "indicators": [
+    "2.1.2",
+    "7.1.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "DR Congo",
+   "iso": "COD",
+   "source": "UNHCR COD Kasai Profiling",
+   "survey": "UNHCR profiling survey, Grand Kasaï",
+   "year": "2023",
+   "indicators": [
+    "6.1.1",
+    "6.2.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Somalia",
+   "iso": "SOM",
+   "source": "WB SOM SHFS-W1",
+   "survey": "Somali High Frequency Survey, wave 1",
+   "year": "2016",
+   "indicators": [
+    "6.1.1",
+    "6.2.1"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Bangladesh",
+   "iso": "BGD",
+   "source": "WB BGD CBPS-HFT R3",
+   "survey": "Cox's Bazar Panel Survey, round 3",
+   "year": "",
+   "indicators": [
+    "2.1.2"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Ecuador",
+   "iso": "ECU",
+   "source": "WB ECU HFPS-VEN",
+   "survey": "World Bank high-frequency phone survey of Venezuelans",
+   "year": "2021",
+   "indicators": [
+    "2.1.2"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  },
+  {
+   "country": "Nigeria",
+   "iso": "NGA",
+   "source": "WB-UNHCR Nigeria IDP survey",
+   "survey": "World Bank and UNHCR IDP survey",
+   "year": "2018",
+   "indicators": [
+    "4.1.2"
+   ],
+   "holder": "",
+   "url": "",
+   "access": ""
+  }
+ ]
+}

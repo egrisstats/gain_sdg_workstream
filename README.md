@@ -17,6 +17,7 @@ read against the **14 priority SDG indicators** in EGRISS Methodological Paper 3
 | `below-country.html` | Values by state, province or district. Built by the same script |
 | `data/sdg_calculations.json` | The calculation behind each value from a survey file: question, rule, groups, weight, file, check |
 | `data/sdg_reports.json`, `reports/` | Values read from published reports, with the page image each was read from |
+| `data/sdg_datasets.json` | The survey datasets behind the calculated values, and where to get each |
 | `data/sdg_below_country.json` | Values below country level, and the boundaries for the three countries with a map |
 | `tools/fds_values.py` | The script run on the three Forced Displacement Survey files. Writes percentages only |
 | `vnr.html`, `vnr/` | Voluntary National Reviews 2027 page and the review mock-ups. Built by `python3 tools/build_vnr.py` |
