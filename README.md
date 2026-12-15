@@ -11,6 +11,8 @@ read against the **14 priority SDG indicators** in EGRISS Methodological Paper 3
 |------|------------|
 | `index.html` | Landing page (share this) |
 | `sdg-map.html` | Interactive choropleth — hover any country for its indicators |
+| `data/sdg_values.json` | **The values the pages show**, one row each. Edit this, then run `python3 tools/build_values.py` |
+| `data/sdg_values.js` | Built from the file above; loaded by the map and the globe. Do not edit |
 | `data/gain_sdg_values_calculated.csv` | Values computed from microdata (host + method) |
 | `data/gain_sdg_values_promoted.csv` | Values extracted from official reports (source + page) |
 | `data/GAIN_SDG_methodology_record.md` | How each indicator was derived, per survey family |

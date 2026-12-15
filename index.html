@@ -99,9 +99,9 @@ footer b{color:#fff}
   </div></section>
 
   <div class="kpis">
-    <div class="kpi"><b>27</b><span>countries</span></div>
-    <div class="kpi"><b>110</b><span>SDG values<br><b style="color:var(--ink)">63</b> priority</span></div>
-    <div class="kpi"><b>12<i>/14</i></b><span>priority indicators</span></div>
+    <div class="kpi"><b data-v="countries">27</b><span>countries</span></div>
+    <div class="kpi"><b data-v="total">108</b><span>SDG values<br><b style="color:var(--ink)" data-v="priority_values">61</b> priority</span></div>
+    <div class="kpi"><b><span data-v="priority_have">12</span><i>/14</i></b><span>priority indicators with a value</span></div>
     <div class="kpi" title="Government 67% · UNHCR 22% · World Bank 6% · JIPS 6%"><b>67<i>%</i></b><span>gov-produced<span class="pmix"><i class="pm-gov" style="width:67%"></i><i class="pm-un" style="width:22%"></i><i class="pm-wb" style="width:5%"></i><i class="pm-ji" style="width:5%"></i></span></span></div>
   </div>
 
@@ -110,7 +110,7 @@ footer b{color:#fff}
     <div class="bar"><div><b>Interactive map</b><br><span>Hover any country for its indicators, grouped by population</span></div><span class="open">Open full ↗</span></div>
   </a>
 
-  <h2>The 14 priority indicators</h2>
+  <h2>The <span data-v="priority_all">14</span> priority indicators</h2>
   <p class="note">EGRISS Paper 3 · ◆ = on the map</p>
   <div class="prio">
     <span class="pill have">1.2.1 poverty</span><span class="pill have">1.4.2 land tenure</span><span class="pill have">2.2.1 stunting</span><span class="pill have">3.1.2 skilled birth</span><span class="pill have">6.1.1 water</span><span class="pill have">7.1.1 electricity</span><span class="pill have">8.3.1 informal work</span><span class="pill have">8.5.2 unemployment</span><span class="pill have">10.3.1 discrimination</span><span class="pill have">11.1.1 housing</span><span class="pill have">16.1.4 safety</span><span class="pill have">16.9.1 legal identity</span>
@@ -118,10 +118,10 @@ footer b{color:#fff}
   </div>
 
   <h2>Where the values come from</h2>
-  <p class="note">110 values, by how each was obtained — tagged <b>calc</b> / <b>rep</b> on every card</p>
+  <p class="note"><span data-v="total">108</span> values, by how each was obtained — tagged <b>calc</b> / <b>rep</b> on every card</p>
   <div class="src">
-    <div class="srow"><span class="sn">35</span><div class="sbar"><i style="width:33%"></i></div><div class="sl"><b>Computed from microdata</b><small>datasets downloaded via the DHS Program, UNHCR Microdata Library and World Bank Microdata Library (NADA APIs) — mostly FDS &amp; IDP-profiling surveys, DHS, and WB household surveys</small></div></div>
-    <div class="srow"><span class="sn">75</span><div class="sbar"><i style="width:68%"></i></div><div class="sl"><b>Extracted from official reports</b><small>census thematic reports, survey, labour-force &amp; agency PDFs (NSO / HCP / NBS / INE / DANE…), including 3 statelessness values</small></div></div>
+    <div class="srow"><span class="sn" data-v="calculated">35</span><div class="sbar"><i data-w="calculated" style="width:32%"></i></div><div class="sl"><b>Computed from microdata</b><small>datasets downloaded via the DHS Program, UNHCR Microdata Library and World Bank Microdata Library (NADA APIs) — mostly FDS &amp; IDP-profiling surveys, DHS, and WB household surveys</small></div></div>
+    <div class="srow"><span class="sn" data-v="extracted">73</span><div class="sbar"><i data-w="extracted" style="width:68%"></i></div><div class="sl"><b>Extracted from official reports</b><small>census thematic reports, survey, labour-force &amp; agency PDFs (NSO / HCP / NBS / INE / DANE…), including <span data-v="stateless">3</span> statelessness values</small></div></div>
     <div class="srow"><span class="sn">0</span><div class="sbar"><i style="width:0%"></i></div><div class="sl"><b>Estimated</b><small>none — every value is either computed from microdata or read from an official report</small></div></div>
   </div>
 
