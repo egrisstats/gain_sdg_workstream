@@ -1183,6 +1183,38 @@
    "title": "Early integration outcomes for refugees resettled in England and Wales: 2015 to 2021",
    "publisher": "Office for National Statistics (ONS), 2023",
    "check": ""
+  },
+  {
+   "iso": "NOR",
+   "country": "Norway",
+   "sdg": "1.2.1",
+   "value": "41.8%",
+   "population": "refugee background (vs 11.1% whole population)",
+   "source": "SSB StatBank table 12599",
+   "page": "",
+   "image": "reports/nor_ssb_12599_lowincome2024.jpg",
+   "w": 1100,
+   "h": 752,
+   "url": "https://www.ssb.no/statbank/table/12599",
+   "title": "12599: Personer i husholdninger med lavinntekt, etter gruppe, år og populasjon",
+   "publisher": "Statistisk sentralbyrå (SSB), 2026",
+   "check": ""
+  },
+  {
+   "iso": "NOR",
+   "country": "Norway",
+   "sdg": "1.2.1",
+   "value": "47.3%",
+   "population": "resettled refugees (vs 6.9% rest of population)",
+   "source": "SSB resettled refugees article 2025",
+   "page": "",
+   "image": "reports/nor_ssb_kvoteflyktninger_fig13.jpg",
+   "w": 759,
+   "h": 1112,
+   "url": "https://www.ssb.no/befolkning/innvandrere/artikler/stor-andel-med-lavinntekt-blant-syriske-kvoteflyktninger",
+   "title": "Stor andel med lavinntekt blant syriske kvoteflyktninger (figur 13)",
+   "publisher": "Statistisk sentralbyrå (SSB), 2025",
+   "check": ""
   }
  ]
 }

@@ -109,6 +109,7 @@
   {"country": "Lebanon", "sdg": "6.1.1", "value": "8%", "how": "extracted", "layer": "stateless", "population": "Palestinian refugees", "host": "", "year": "2023", "source": "Lebanon MICS 2023 (CAS) — Palestinian camps, safely managed (E. coli tested)"},
   {"country": "Kenya", "sdg": "6.1.1", "value": "92%", "how": "extracted", "layer": "stateless", "population": "Stateless (Shona)", "host": "", "year": "2024", "source": "Shona Socioeconomic Survey 2024"},
   {"country": "Kenya", "sdg": "6.2.1", "value": "92%", "how": "extracted", "layer": "stateless", "population": "Stateless (Shona)", "host": "", "year": "2024", "source": "Shona Socioeconomic Survey 2024"},
-  {"country": "Kenya", "sdg": "7.1.1", "value": "97%", "how": "extracted", "layer": "stateless", "population": "Stateless (Shona)", "host": "", "year": "2024", "source": "Shona Socioeconomic Survey (grid+solar)"}
+  {"country": "Kenya", "sdg": "7.1.1", "value": "97%", "how": "extracted", "layer": "stateless", "population": "Stateless (Shona)", "host": "", "year": "2024", "source": "Shona Socioeconomic Survey (grid+solar)"},
+  {"country": "Norway", "sdg": "1.2.1", "value": "41.8%", "how": "extracted", "layer": "displaced", "population": "People with refugee background", "host": "11.1%", "year": "2024", "source": "SSB StatBank 12599 (register data), low income below 60% of median"}
  ]
 }
