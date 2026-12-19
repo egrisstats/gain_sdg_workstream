@@ -46,7 +46,20 @@ src = J("sdg_values.json")
 pri = src["priority_indicators"]
 nat = J("sdg_national.json")["values"]
 
+RANGES = {(x["country"], x["sdg"]): x for x in J("sdg_area_ranges.json")["values"]}
+
+
 def comparison(r):
+    c = comparison_one(r)
+    x = RANGES.get((r["country"], r["sdg"]))
+    if c or not x:
+        return c
+    vs = sorted(x["areas"].values())
+    return {"kind": "range", "lo": vs[0], "hi": vs[-1], "v": None, "areas": x["areas"], "year": x["year"],
+            "label": x["label"] + ", " + x["year"], "src": x["source"], "url": x["url"]}
+
+
+def comparison_one(r):
     same = [n for n in nat if n["country"] == r["country"] and n["sdg"] == r["sdg"] and n["value"] == r["value"] and n.get("same_source")]
     if same:
         n = same[0]
@@ -90,6 +103,7 @@ out += [{"c": r["country"], "what": r["survey"], "who": r["ask_who"], "pop": r["
 # maps come from the portal, so the two sites draw the same countries the same way
 s = open(os.path.join(PORTAL, "index.html"), encoding="utf-8").read()
 Q, _ = json.JSONDecoder().raw_decode(s[s.index("const Q = ") + 10:])
+NAME_OF = {v: k for k, v in ISO.items()}
 gen = {k: {**Q["sub"]["gen"][k], "map": Q["sub"]["map"].get(k)} for k in ("KEN", "RWA", "MWI") if k in Q["sub"]["gen"]}
 isos = sorted({ISO[r["c"]] for r in rows})
 cm = {}
@@ -158,6 +172,13 @@ if "PAK" in below["surveys"] and WG not in below["surveys"]["PAK"]["g"]:
         for a, v in o["vals"].items():
             V["areas"][a + "|" + WG] = [v, None]
 
+# Uganda and Cameroon: whole population by region from the DHS Program (tools/mk_dhs_areas.py)
+for k, o in J("dhs_areas.json").items():
+    gen[k] = {**o, "cname": NAME_OF.get(o["iso"], o["iso"])}
+for k in ("KEN", "RWA", "MWI"):
+    if k in gen:
+        gen[k]["cname"] = NAME_OF.get(k, k)
+
 # displaced people in every country, for the map of where values are missing
 popd = {k: [v["name"], v["ref"] + v["asy"], v["idps"], v["sta"], v["oip"]]
         for k, v in J("displacement_population_all_countries.json").items() if v["total"] > 0}
@@ -167,7 +188,29 @@ orig = {k: v[:5] for k, v in J("refugee_origins_by_country.json").items() if k i
 
 cover = {v["iso"]: v["pops"] for v in J("idq_population_overlay.json").values()}
 
-D = {"cover": cover, "orig": orig, "rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev, "popd": popd,
+# the largest displaced populations with no SDG values yet: who could supply them
+NSO = {"SDN": "Central Bureau of Statistics", "SYR": "Central Bureau of Statistics", "YEM": "Central Statistical Organization",
+       "UKR": "State Statistics Service of Ukraine", "MMR": "Central Statistical Organization", "USA": "U.S. Census Bureau",
+       "IRN": "Statistical Centre of Iran", "ETH": "Ethiopian Statistics Service", "AFG": "National Statistics and Information Authority",
+       "DEU": "Federal Statistical Office (Destatis)", "TUR": "Turkish Statistical Institute (TurkStat)",
+       "TCD": "Institut national de la statistique, des études économiques et démographiques (INSEED)",
+       "HTI": "Institut haïtien de statistique et d'informatique (IHSI)", "IRQ": "Central Statistical Organization",
+       "POL": "Statistics Poland", "NER": "Institut national de la statistique", "FRA": "INSEE", "BRA": "IBGE",
+       "ESP": "Instituto Nacional de Estadística (INE)", "AZE": "State Statistical Committee"}
+have = set(ISO.values())
+dpop = J("displacement_population_all_countries.json")
+gaps = []
+for k, v in sorted(dpop.items(), key=lambda kv: -kv[1]["total"]):
+    if k in have or v["total"] <= 0:
+        continue
+    c = Q["ctry"].get(k, {})
+    ex = sorted(([e[1], e[2], e[3], e[7], e[8]] for e in c.get("ex", [])), key=lambda e: -(e[0] or 0))
+    gaps.append({"iso": k, "n": v["name"], "pop": [v["ref"] + v["asy"], v["idps"], v["sta"], v["oip"]], "nso": NSO.get(k, ""),
+                 "ex": ex, "idq": [Q["surveys"][i][1] for i in c.get("sv", []) if i < len(Q["surveys"])]})
+    if len(gaps) == 20:
+        break
+
+D = {"gaps": gaps, "cover": cover, "orig": orig, "rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev, "popd": popd,
      "calc": J("sdg_calculations.json")["indicators"], "below": below,
      "gen": gen, "vnr": J("vnr_2027.json"), "out": out, "ds": J("sdg_datasets.json")["datasets"]}
 json.dump(D, open(P("site", "sdg.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -1,0 +1,101 @@
+{
+ "about": "Values for the Lebanese governorates from the same survey as the refugee values, read from the report pages named. The survey reports governorates, Syrian settlements and Palestinian camps separately and gives no national total, so the range of the five governorates is the comparison.",
+ "values": [
+  {
+   "country": "Lebanon",
+   "sdg": "3.1.2",
+   "what": "Skilled attendance at birth",
+   "areas": {
+    "Beirut": 96,
+    "Mount Lebanon": 98,
+    "North Lebanon": 99,
+    "Akkar": 99,
+    "Bekaa": 100
+   },
+   "year": "2023",
+   "source": "Lebanon (Subnational) MICS 2023, Statistical Snapshots, page 19",
+   "url": "https://mics.unicef.org/sites/mics/files/2025-12/Lebanon%20%28Subnational%29%20MICS%202023%20Statistical%20Snapshots_0.pdf#page=19",
+   "label": "Lebanese governorates, same survey"
+  },
+  {
+   "country": "Lebanon",
+   "sdg": "3.8.1",
+   "what": "Antenatal care, at least 1 visit with a skilled provider",
+   "areas": {
+    "Beirut": 95,
+    "Mount Lebanon": 94,
+    "North Lebanon": 96,
+    "Akkar": 94,
+    "Bekaa": 97
+   },
+   "year": "2023",
+   "source": "Lebanon (Subnational) MICS 2023, Statistical Snapshots, page 19",
+   "url": "https://mics.unicef.org/sites/mics/files/2025-12/Lebanon%20%28Subnational%29%20MICS%202023%20Statistical%20Snapshots_0.pdf#page=19",
+   "label": "Lebanese governorates, same survey"
+  },
+  {
+   "country": "Lebanon",
+   "sdg": "4.2.1",
+   "what": "Early Childhood Development Index 2030, total score",
+   "areas": {
+    "Beirut": 60,
+    "Mount Lebanon": 71,
+    "North Lebanon": 78,
+    "Akkar": 62,
+    "Bekaa": 62
+   },
+   "year": "2023",
+   "source": "Lebanon (Subnational) MICS 2023, Statistical Snapshots, page 25",
+   "url": "https://mics.unicef.org/sites/mics/files/2025-12/Lebanon%20%28Subnational%29%20MICS%202023%20Statistical%20Snapshots_0.pdf#page=25",
+   "label": "Lebanese governorates, same survey"
+  },
+  {
+   "country": "Lebanon",
+   "sdg": "4.4.1",
+   "what": "Women 15-49 who performed at least 1 computer-related activity",
+   "areas": {
+    "Beirut": 20,
+    "Mount Lebanon": 26,
+    "North Lebanon": 13,
+    "Akkar": 6,
+    "Bekaa": 14
+   },
+   "year": "2023",
+   "source": "Lebanon (Subnational) MICS 2023, Statistical Snapshots, page 15",
+   "url": "https://mics.unicef.org/sites/mics/files/2025-12/Lebanon%20%28Subnational%29%20MICS%202023%20Statistical%20Snapshots_0.pdf#page=15",
+   "label": "Lebanese governorates, same survey"
+  },
+  {
+   "country": "Lebanon",
+   "sdg": "5.3.1",
+   "what": "Women 20-24 first married before age 18",
+   "areas": {
+    "Beirut": 15,
+    "Mount Lebanon": 19,
+    "North Lebanon": 20,
+    "Akkar": 25,
+    "Bekaa": 24
+   },
+   "year": "2023",
+   "source": "Lebanon (Subnational) MICS 2023, Statistical Snapshots, page 38",
+   "url": "https://mics.unicef.org/sites/mics/files/2025-12/Lebanon%20%28Subnational%29%20MICS%202023%20Statistical%20Snapshots_0.pdf#page=38",
+   "label": "Lebanese governorates, same survey"
+  },
+  {
+   "country": "Lebanon",
+   "sdg": "8.7.1",
+   "what": "Children 5-17 in child labour",
+   "areas": {
+    "Beirut": 7,
+    "Mount Lebanon": 23,
+    "North Lebanon": 14,
+    "Akkar": 12,
+    "Bekaa": 12
+   },
+   "year": "2023",
+   "source": "Lebanon (Subnational) MICS 2023, Statistical Snapshots, page 40",
+   "url": "https://mics.unicef.org/sites/mics/files/2025-12/Lebanon%20%28Subnational%29%20MICS%202023%20Statistical%20Snapshots_0.pdf#page=40",
+   "label": "Lebanese governorates, same survey"
+  }
+ ]
+}

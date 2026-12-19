@@ -77,6 +77,14 @@ input[type=search],select{width:100%;min-height:44px;padding:0 12px;font-size:16
 .gapl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.gapl span{border:1px solid rgba(240,102,103,.5);border-radius:3px;padding:3px 8px;font-size:12.5px;color:var(--soft)}.gapl b{color:#fff;font-weight:600}
 .kmap .seg button{padding:5px 10px;font-size:12.5px}
 .obar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px;margin:3px 0;color:var(--soft)}.obar i{display:block;height:8px;background:var(--sdg);border-radius:1px}.obar b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.xhead,.xrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) minmax(0,.8fr);gap:12px;align-items:center}
+.xhead{font:500 11px "IBM Plex Mono",monospace;color:var(--dim);margin:10px 0 2px}
+.xrow{padding:6px 0;border-top:1px solid var(--line)}.xrow small{display:block;color:var(--dim);font-size:12px}.xrow a{color:#fff;text-decoration:none}.xrow .gap b{font-variant-numeric:tabular-nums}
+table.hm{border-collapse:separate;border-spacing:3px;font-size:12.5px}table.hm th{font-weight:500;color:var(--dim);padding:2px}table.hm td{padding:0;text-align:center}table.hm td:first-child{text-align:left;padding-right:10px;white-space:nowrap}table.hm td:first-child a{color:var(--soft);text-decoration:none}
+.hmh{background:none;border:0;color:var(--dim);font:500 10.5px "IBM Plex Mono",monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0}.hmh .gi{width:26px;height:26px}
+.hc{display:block;width:38px;height:26px;line-height:26px;border-radius:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.dlbar{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.dlbar button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:3px;padding:4px 10px;font:500 12px "IBM Plex Sans",sans-serif;cursor:pointer}.dlbar button:hover{border-color:var(--teal);color:#fff}
+table.gt td{vertical-align:top}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--soft);margin-top:10px;align-items:center}
 .mleg i{display:inline-block;width:70px;height:8px;border-radius:1px;vertical-align:middle;margin:0 6px}
@@ -98,6 +106,7 @@ input[type=search],select{width:100%;min-height:44px;padding:0 12px;font-size:16
 .db .d{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid #0a1430}
 .db .h{position:absolute;top:4px;width:3px;height:18px;margin-left:-1.5px;background:#cfe0f4;border-radius:1px}
 .db .h.nat{background:var(--gold)}
+.db .rg{position:absolute;top:7px;height:12px;background:rgba(207,224,244,.22);border:1px solid rgba(207,224,244,.55);border-radius:2px}.db .rt{position:absolute;top:7px;width:1px;height:12px;background:rgba(207,224,244,.7)}
 .vals{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft);margin-top:2px}
 .vals b{color:#fff;font-size:14px}
 .vals .n{color:var(--gold)}
@@ -229,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
   <div class="crumb" id="crumb"></div>
 
   <section class="view" id="v-overview">
-    <div class="card wmap">
+    <div class="card wmap" data-dl="world-map">
       <div class="whead"><div><div class="lbl" id="mapLbl">Where the values are</div><p class="small" id="mapSub" style="margin-top:4px"></p></div>
         <div class="seg" role="group" aria-label="What the map shows"><button class="on" data-mode="values">SDG values</button><button data-mode="gap">Displaced people, with and without values</button></div></div>
       <div id="map" style="margin-top:10px"></div>
@@ -237,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
       <div id="gapList"></div>
     </div>
     <div class="grid2" style="margin-top:14px">
-      <div class="card">
+      <div class="card" data-dl="values-by-goal">
         <div>
           <div class="lbl">Values by goal</div>
           <div class="legend2"><span><i style="background:var(--tealhi)"></i>Calculated from survey data</span><span><i style="background:var(--sdg);opacity:.55"></i>From a published report</span></div>
@@ -290,6 +299,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
     <p class="lead" style="margin-bottom:14px">From EGRISS Methodological Paper 3 (October 2024). Select one to see its definition and every value.</p>
     <div class="icards" id="icards"></div>
     <div id="idetail" class="sec"></div>
+    <div class="sec"><h3>Every country and priority indicator</h3><p class="small" style="margin:4px 0 10px">The value for the displaced group, coloured from 0 to 100%. Where a country has more than one group, the first is shown; hover for all. Select a column to open the indicator.</p>
+      <div class="card" data-dl="indicator-grid" style="overflow-x:auto"><table class="hm" id="hm"></table></div></div>
     <div class="sec"><h3>Other indicators with values</h3><p class="small" style="margin:4px 0 10px">Not on the priority list, but reported for at least one country.</p><div class="chips" id="iother"></div></div>
   </section>
 
@@ -304,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
     <h2>Values below country level</h2>
     <p class="lead">By province, state, county or district, where a survey or report allows it. Choose a country.</p>
     <div class="chips" id="bchips" style="margin:14px 0"></div>
-    <div id="bdetail"></div>
+    <div id="bdetail" data-dl="area-values"></div>
   </section>
 
   <section class="view" id="v-vnr">
@@ -314,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
     <div class="sec"><h3>Which priority indicators each presenting country could report</h3>
       <p class="small" style="margin:4px 0 10px">One row per country presenting in July 2027. A coloured square means this site holds a value for refugees, IDPs or stateless people for that indicator. Countries with values come first.</p>
       <div class="legend2" style="margin-bottom:8px"><span><i style="background:#26BDE2"></i>Value held, in the goal's colour</span><span><i style="border:1px solid var(--gold)"></i>A source we're pursuing could add values</span><span><i style="background:rgba(207,224,244,.08)"></i>Nothing yet</span></div>
-      <div class="card scroll" style="padding:6px 10px"><table class="vm" id="vnrm"></table></div>
+      <div class="card scroll" data-dl="vnr-2027" style="padding:6px 10px"><table class="vm" id="vnrm"></table></div>
       <p class="small" id="vnrno" style="margin-top:10px"></p>
     </div>
     <div class="sec"><h3>How the figures could appear in a review</h3><p class="small" style="margin:4px 0 10px">Mock-ups by the EGRISS Secretariat with provisional figures, each laid out like that country's own last review. They are not government documents.</p><div class="vcards" id="vnrc"></div></div>
@@ -325,14 +336,21 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
     <p class="lead" style="margin-bottom:14px">Every file behind this section. Only percentages and record counts leave the licensed survey files.</p>
     <div class="dl" id="dl"></div>
     <div class="sec"><h3>The survey datasets behind the calculated values</h3><p class="small" style="margin:4px 0 10px">This site holds none of them: each is requested from its holder.</p>
-      <div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Country</th><th>Survey</th><th>Year</th><th>Indicators</th><th>Where to get it</th></tr></thead><tbody id="dstb"></tbody></table></div></div>
+      <div class="card" data-dl="survey-datasets" style="padding:4px 8px"><table class="stack"><thead><tr><th>Country</th><th>Survey</th><th>Year</th><th>Indicators</th><th>Where to get it</th></tr></thead><tbody id="dstb"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="v-missing">
+    <h2>Where values are missing</h2>
+    <p class="lead" id="gaplead" style="margin-bottom:14px"></p>
+    <div class="card" data-dl="missing" style="padding:4px 8px"><table class="stack gt"><thead><tr><th>Country</th><th>Displaced and stateless people</th><th>National statistics office</th><th>Already producing or planning data here (GAIN)</th></tr></thead><tbody id="gtb"></tbody></table></div>
+    <p class="small" style="margin-top:8px">Population figures: UNHCR Refugee Data Finder, as compiled for this site in October 2026. GAIN examples: the EGRISS GAIN survey, organisations only. ID Questions: questionnaires in the EGRISS question bank for this country.</p>
   </section>
 
   <section class="view" id="v-outreach">
     <h2>Outreach: sources we're pursuing</h2>
     <p class="lead" style="margin-bottom:14px">Statistics offices and surveys that could add values for refugees, IDPs or stateless people, and what we would ask each for.</p>
     <div class="chips" id="ochips" style="margin-bottom:10px"></div>
-    <div class="card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Country</th><th>Source</th><th>What we'd ask for</th><th>Status</th></tr></thead><tbody id="otb"></tbody></table></div>
+    <div class="card" data-dl="outreach" style="padding:4px 8px"><table class="stack"><thead><tr><th>Country</th><th>Source</th><th>What we'd ask for</th><th>Status</th></tr></thead><tbody id="otb"></tbody></table></div>
   </section>
 </main>
 <footer class="wrap">EGRISS · Expert Group on Refugee, IDP and Statelessness Statistics. <a href="https://egrisstats.github.io/egriss-portal/">EGRISS portal</a> · <a href="https://egrisstats.org">egrisstats.org</a></footer>
@@ -344,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);fon
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SDGC={1:'#E5243B',2:'#DDA63A',3:'#4C9F38',4:'#C5192D',5:'#FF3A21',6:'#26BDE2',7:'#FCC30B',8:'#A21942',9:'#FD6925',10:'#DD1367',11:'#FD9D24',12:'#BF8B2E',13:'#3F7E44',14:'#0A97D9',15:'#56C02B',16:'#00689D',17:'#19486A'};
 const g=c=>parseInt(c), gc=c=>SDGC[g(c)]||'#7aa7e6';
-const VIEWS=[['overview','Overview'],['countries','Countries'],['indicators','Indicators'],['calculated','How values were calculated'],['below','Below country level'],['data','Data and downloads'],['outreach','Outreach'],['vnr','VNR 2027']];
+const VIEWS=[['overview','Overview'],['countries','Countries'],['indicators','Indicators'],['calculated','How values were calculated'],['below','Below country level'],['data','Data and downloads'],['missing','Where values are missing'],['outreach','Outreach'],['vnr','VNR 2027']];
 const LONG={'DR Congo':'Democratic Republic of the Congo','Moldova':'Republic of Moldova'};
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let D,W,curC=null,curI=null,curK=null,curB=null,curO='All';
@@ -358,7 +376,7 @@ function init(){
   D.cs=[...D.byC.keys()].sort((a,b)=>D.byC.get(b).length-D.byC.get(a).length||a.localeCompare(b));
   D.vnrIso=new Set(Object.keys(D.vnr.countries));
   $('#subnav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" data-v="${k}">${n}</a>`).join('');
-  tiles();countryList('#clist1','#q1');countryList('#clist2','#q2');drawMap();document.querySelectorAll('.wmap [data-mode]').forEach(b=>b.onclick=()=>{mapMode=b.dataset.mode;document.querySelectorAll('.wmap [data-mode]').forEach(x=>x.classList.toggle('on',x===b));drawMap()});feat();ways();icards();kchips();bchips();vnr();dl();outreach();
+  heat();missing();tiles();countryList('#clist1','#q1');countryList('#clist2','#q2');drawMap();document.querySelectorAll('.wmap [data-mode]').forEach(b=>b.onclick=()=>{mapMode=b.dataset.mode;document.querySelectorAll('.wmap [data-mode]').forEach(x=>x.classList.toggle('on',x===b));drawMap()});feat();ways();icards();kchips();bchips();vnr();dl();outreach();
   addEventListener('hashchange',route);route();
   $('#dlgx').onclick=()=>$('#dlg').close();
 }
@@ -448,7 +466,7 @@ function drawMap(){
   sub.innerHTML=`The ${D.byC.size} countries with values are home to <b style="color:#fff">${fmt(cov)}</b> of the <b style="color:#fff">${fmt(all)}</b> refugees, asylum seekers, IDPs and stateless people counted worldwide (${Math.round(cov/all*100)}%).`;
   leg.innerHTML=`<span><i style="width:12px;height:12px;border-radius:50%;background:rgba(76,195,201,.55);border:1.4px solid #8fe0e4"></i>Country with SDG values</span><span><i style="width:12px;height:12px;border-radius:50%;background:rgba(240,102,103,.16);border:1.4px solid #f06667"></i>No values yet</span><span>Circle size: displaced and stateless people, ${fmt(r.domain()[1])} for the largest</span><span class="small">Source: UNHCR Refugee Data Finder, figures as compiled for this site in October 2026. Countries under 20 thousand are left out.</span>`;
   const G=B.filter(d=>!d.cov).slice(0,10);
-  gl.innerHTML=`<div class="lbl" style="margin-top:14px">Largest displaced populations with no SDG values yet</div><div class="gapl">${G.map(d=>`<span><b>${E(d.f.properties.n)}</b> ${fmt(d.n)}${D.vnrIso.has(d.i)?' <i class="vt">VNR 2027</i>':''}</span>`).join('')}</div>`;
+  gl.innerHTML=`<div class="lbl" style="margin-top:14px">Largest displaced populations with no SDG values yet</div><div class="gapl">${G.map(d=>`<span><b>${E(d.f.properties.n)}</b> ${fmt(d.n)}${D.vnrIso.has(d.i)?' <span class="vbadge">VNR 2027</span>':''}</span>`).join('')}</div><div class="btns" style="margin-top:10px"><a class="btn" href="#missing">Who could supply values for these countries →</a></div>`;
 }
 function relMap(iso,areas,o={}){
   const m=D.cm[iso];if(!m)return '<p class="small">No map for this country yet.</p>';
@@ -458,7 +476,7 @@ function relMap(iso,areas,o={}){
   const VBX={NOR:'160 250 240 300'},vb=o.vb||VBX[iso];const zf=vb?Math.max(.2,(+vb.split(' ')[2])/m.w):1;
   return `<svg viewBox="${vb||'0 0 '+m.w+' '+m.h}" role="img" aria-label="Relief map of ${E(o.name||iso)}"><defs><clipPath id="rcl-${k}"><path d="${m.land}"/></clipPath>${m.near?`<clipPath id="rcn-${k}"><path d="${m.near}"/></clipPath>`:''}<pattern id="nah-${k}" width="${6*zf}" height="${6*zf}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${6*zf}" height="${6*zf}" fill="#132247"/><line x1="0" y1="0" x2="0" y2="${6*zf}" stroke="rgba(207,224,244,.32)" stroke-width="${1.4*zf}"/></pattern>${tint('rtl-'+k,['.02 .086 .27','.035 .149 .38','.11 .31 .60'])}${tint('rtn-'+k,['.02 .063 .17','.04 .11 .24','.11 .25 .42'])}</defs>
   ${m.near&&!(VBX[iso])?`<path class="near" d="${m.near}"/>${img('n','nb',1)}<path class="nearline" d="${m.near}"/>`:''}<path class="land" d="${m.land}"/>${img('l','base',1)}
-  ${(areas||[]).map(a=>`<path class="ar${a.v==null?' na':''}" d="${a.d}" fill="${a.v!=null?a.fill:`url(#nah-${k})`}" data-n="${E(a.n)}" data-t="${E(a.tip)}"></path>`).join('')}
+  <g clip-path="url(#rcl-${k})">${(areas||[]).map(a=>`<path class="ar${a.v==null?' na':''}" d="${a.d}" fill="${a.v!=null?a.fill:`url(#nah-${k})`}" data-n="${E(a.n)}" data-t="${E(a.tip)}"></path>`).join('')}</g>
   ${img('l','ov',0)}<path class="landline" d="${m.land}"/>
   ${(m.nlab||[]).map(l=>`<text class="nl" x="${l[0]}" y="${l[1]}" text-anchor="middle">${E(l[2])}</text>`).join('')}
   ${o.pts?m.pts.map(p=>`<circle class="pt ${pc(p[2])}" cx="${p[0]}" cy="${p[1]}" r="${((m.pts.length>150?2:3)*(vb?Math.max(.25,(+vb.split(' ')[2])/m.w*1.6):1)).toFixed(2)}">${p[4]?`<title>${E(p[4])}</title>`:''}</circle>`).join(''):''}<g class="campg"></g></svg>`;
@@ -467,6 +485,9 @@ const GI=n=>`<img class="gi" src="sdg/${n}.png" alt="SDG ${n}" title="Goal ${n}"
 function cmpLabel(r){const c=r.cmp;if(!c)return '';return c.kind==='nat'?`Whole country ✱`:c.kind==='same'?'Whole population, same source':'Host population'}
 function dumb(r){
   const v=r.v,c=r.cmp?.v,col=gc(r.i);
+  if(r.cmp?.kind==='range'){const x=r.cmp,ar=Object.entries(x.areas).map(([a,y])=>a+' '+y+'%').join(', ');
+    return `<div class="db" role="img" aria-label="${E(r.pop)} ${pct(v)}, ${E(x.label)} ${x.lo} to ${x.hi}%"><div class="tr"></div><div class="rg" style="left:${x.lo}%;width:${Math.max(1,x.hi-x.lo)}%" title="${E(ar)}"></div>${Object.values(x.areas).map(y=>`<div class="rt" style="left:${y}%"></div>`).join('')}<div class="d" style="left:${v}%;background:${col}"></div></div>
+  <div class="vals"><span><b>${pct(v)}</b> ${E(r.pop)}</span><span title="${E(ar)}"><b style="color:inherit">${x.lo}–${x.hi}%</b> ${E(x.label.toLowerCase())}</span></div>`}
   return `<div class="db" role="img" aria-label="${E(r.pop)} ${pct(v)}${c!=null?', '+cmpLabel(r)+' '+pct(c):''}"><div class="tr"></div>${c!=null?`<div class="ln" style="left:${Math.min(v,c)}%;width:${Math.abs(v-c)}%"></div><div class="h${r.cmp.kind==='nat'?' nat':''}" style="left:${c}%"></div>`:''}<div class="d" style="left:${v}%;background:${col}"></div></div>
   <div class="vals"><span><b>${pct(v)}</b> ${E(r.pop)}</span>${c!=null?`<span class="${r.cmp.kind==='nat'?'n':''}"><b style="color:inherit">${pct(c)}</b> ${E(r.cmp.kind==='nat'?r.cmp.label.replace('Whole country','whole country ✱'):r.cmp.kind==='same'?r.cmp.label.toLowerCase():'host population')}</span>`:'<span>No comparison in this source</span>'}</div>`;
 }
@@ -475,7 +496,7 @@ function vrow(r,showC){
   <div class="nm"><b>${E(r.i)} · ${E(D.name[r.i]||r.n)}</b>${r.pri?' <span class="small" title="EGRISS priority indicator">◆ priority</span>':''}<small>${showC?E(r.C)+' · ':''}${E(r.src)}, ${E(r.yr)}</small><small style="margin-top:3px"><span class="how${r.how==='calculated'?' c':''}">${r.how==='calculated'?'Calculated from survey data':'From a published report'}</span></small></div>
   <div class="db-col">${dumb(r)}</div></div>`;
 }
-const KEY=`<div class="key"><span><i style="width:12px;height:12px;border-radius:50%;background:#7aa7e6"></i>Displaced group, in its goal colour</span><span><i style="width:3px;height:14px;background:#cfe0f4"></i>Host population or whole population, same source</span><span><i style="width:3px;height:14px;background:#e0a93b"></i>Whole country ✱ another source and year</span></div>`;
+const KEY=`<div class="key"><span><i style="width:12px;height:12px;border-radius:50%;background:#7aa7e6"></i>Displaced group, in its goal colour</span><span><i style="width:3px;height:14px;background:#cfe0f4"></i>Host population or whole population, same source</span><span><i style="width:3px;height:14px;background:#e0a93b"></i>Whole country ✱ another source and year</span><span><i style="width:16px;height:10px;background:rgba(207,224,244,.22);border:1px solid rgba(207,224,244,.55)"></i>Range across areas, same survey</span></div>`;
 function feat(){
   const r=D.rows.find(r=>r.c==='Mozambique'&&r.i==='1.4.2')||D.rows.find(r=>r.cmp?.kind==='host');
   $('#feat').innerHTML=`${vrow(r,true)}<div style="margin-top:10px">${KEY}</div><div class="btns"><a class="btn pri" href="#country-${slug(r.C)}">See all values for ${E(r.C)}</a><a class="btn" href="#calculated">See how this value was calculated</a></div>`;
@@ -504,7 +525,7 @@ function bindCmap(iso,c){const box=$('#cmap');if(!box)return;const tip=$('#tip')
   box.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{cmI=b.dataset.ci;redrawCmap(iso,c)});
   box.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{cmG=b.dataset.cg;redrawCmap(iso,c)});
   box.querySelectorAll('path.ar').forEach(p=>{p.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.textContent=p.dataset.t};p.onmouseleave=()=>tip.style.display='none'});}
-function redrawCmap(iso,c){const box=$('#cmap'),leg=box.querySelector(':scope > .mleg:last-child');const keep=leg?leg.outerHTML:'';box.innerHTML=cmapHtml(iso,c)+keep;bindCmap(iso,c)}
+function redrawCmap(iso,c){const box=$('#cmap'),leg=[...box.querySelectorAll(':scope > .mleg')].pop();const keep=leg?leg.outerHTML:'';box.innerHTML=cmapHtml(iso,c)+keep;bindCmap(iso,c)}
 function cdetail(){
   const c=curC,rs=D.byC.get(c);if(!rs)return;
   document.querySelectorAll('#clist2 .crow').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
@@ -523,11 +544,11 @@ function cdetail(){
     <div class="btns"><a class="btn" href="https://egrisstats.github.io/egriss-portal/#sdg/${E(iso)}">See ${E(c)} on the portal map</a>${hasBelow?`<button class="btn" data-below="${E(iso)}">See values below country level</button>`:''}</div></div>
     <div class="grid2" style="margin-top:12px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
      <div style="display:flex;flex-direction:column;gap:10px;position:sticky;top:70px">
-      <div class="card kmap" id="cmap">${cmapHtml(iso,c)}<div class="mleg">${pk.has('pr')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#7df3f7"></i>Refugee or asylum-seeker location</span>':''}${pk.has('pi')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#ffd166"></i>IDP location</span>':''}<span class="small">Locations from GAIN examples</span></div></div>
+      <div class="card kmap" id="cmap" data-dl="country-map">${cmapHtml(iso,c)}<div class="mleg">${pk.has('pr')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#7df3f7"></i>Refugee or asylum-seeker location</span>':''}${pk.has('pi')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#ffd166"></i>IDP location</span>':''}<span class="small">Locations from GAIN examples</span></div></div>
       ${whoHtml(iso)}
       ${D.vnrIso.has(iso)?`<div class="vnrbox"><div class="lbl">Behind these values · VNR 2027</div><p style="margin-top:6px;color:var(--soft)">${E(c)} presents its Voluntary National Review at the ${E(D.vnr.forum)}. These ${N} values could feed it.</p><div class="btns"><a class="btn" href="vnr/${slug(c==='State of Palestine'?'palestine':c)}/">See how they could appear in the review</a></div></div>`:''}
      </div>
-     <div>
+     <div data-dl="country-values">
     <div style="margin-bottom:12px">${KEY}</div>
     ${goals.map(([gg,L])=>`<div class="card" style="margin-top:10px;border-left:3px solid ${SDGC[gg]}"><div class="lbl" style="color:${SDGC[gg]}">Goal ${gg}</div>${L.map(r=>vrow(r)).join('')}</div>`).join('')}
     ${rs.some(r=>r.cmp?.kind==='nat')?`<p class="note">✱ The whole-country figure comes from a different national source and year than the value for the displaced group. Use it for context, not as a like-for-like comparison. ${[...new Map(rs.filter(r=>r.cmp?.kind==='nat'&&r.cmp.url).map(r=>[r.cmp.url,r.cmp])).values()].map(c=>`<a href="${E(c.url)}">UN SDG country profile</a>`).join(' · ')}</p>`:''}
@@ -545,6 +566,60 @@ function icards(){
   $('#iother').innerHTML=oth.map(i=>`<button class="chip" data-i="${i}"><i style="background:${gc(i)}"></i>${i} ${E(D.name[i]||'')}</button>`).join('');
   $('#iother').onclick=$('#icards').onclick;
 }
+function xrow(r){
+  const c=r.cmp,cv=c?(c.kind==='range'?(c.lo+c.hi)/2:c.v):null,d=cv==null?null:Math.round((r.v-cv)*10)/10;
+  return `<div class="xrow"><span><a href="#country-${slug(r.C)}"><b>${E(r.C)}</b></a><small>${E(r.pop)}, ${E(r.yr||'')}</small></span><div class="db-col">${dumb(r).split('<div class="vals">')[0]}</div><span class="gap">${d==null?'<small>no comparison</small>':`<b style="color:#fff">${d>0?'+':''}${d} pts</b><small>vs ${c.kind==='nat'?'whole country ✱':c.kind==='range'?'area range':c.kind==='same'?'whole population':'host'}</small>`}</span></div>`;
+}
+// ---------- downloads: an image of any map, the data of any chart or table ----------
+const DLCSV={
+  'world-map':()=>[['ISO','Country','SDG values','Refugees and asylum seekers','IDPs','Stateless','Others in need of international protection']].concat(Object.entries(D.popd).map(([i,p])=>[i,p[0],D.rows.filter(r=>r.iso===i).length,p[1],p[2],p[3],p[4]])),
+  'values-by-goal':()=>[['Goal','Values','Calculated from survey data','From a published report']].concat([...new Set(D.rows.map(r=>g(r.i)))].sort((a,b)=>a-b).map(gg=>{const x=D.rows.filter(r=>g(r.i)===gg);return [gg,x.length,x.filter(r=>r.how==='calculated').length,x.filter(r=>r.how!=='calculated').length]})),
+  'indicator':()=>rowsCsv(D.rows.filter(r=>r.i===curI)),
+  'country-values':()=>rowsCsv(D.byC.get(curC)||[]),
+};
+function rowsCsv(rs){return [['Country','SDG','Indicator','Population','Value (%)','Year','Source','How','Comparison','Comparison value (%)','Comparison source']].concat(rs.map(r=>[r.C,r.i,D.name[r.i]||r.n,r.pop,r.v,r.yr,r.src,r.how,r.cmp?r.cmp.label||r.cmp.kind:'',r.cmp?(r.cmp.kind==='range'?r.cmp.lo+'-'+r.cmp.hi:r.cmp.v):'',r.cmp?.src||'']))}
+const csvOf=rows=>rows.map(r=>r.map(x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')).join('\n');
+function saveBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const tableRows=t=>[...t.rows].map(tr=>[...tr.cells].map(td=>td.innerText.replace(/\s+/g,' ').trim()));
+const dlName=k=>'egriss-sdg-'+k+(k.startsWith('country')&&curC?'-'+slug(curC):k==='indicator'&&curI?'-'+curI:k==='area-values'&&curB?'-'+curB.toLowerCase():'');
+async function toData(u){const b=await (await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+async function svgPng(svg,name){
+  const cl=svg.cloneNode(true),src=[svg,...svg.querySelectorAll('*')],dst=[cl,...cl.querySelectorAll('*')];
+  const PR=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-linejoin','opacity','mix-blend-mode','font-family','font-size','font-weight','font-style','letter-spacing','text-anchor','display','visibility','vector-effect'];
+  src.forEach((n,i)=>{if(n.closest('defs'))return;const cs=getComputedStyle(n);dst[i].setAttribute('style',PR.map(p=>`${p}:${cs.getPropertyValue(p).replace(/url\("?[^#")]*#/g,'url("#')}`).join(';'))});
+  for(const im of cl.querySelectorAll('image')){const h=im.getAttribute('href');if(h&&!h.startsWith('data:'))im.setAttribute('href',await toData(h))}
+  const vb=svg.viewBox.baseVal,W=1600,H=Math.round(W*vb.height/vb.width);cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));await img.decode();
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H+44;const x=cv.getContext('2d');x.fillStyle='#0a1430';x.fillRect(0,0,W,H+44);x.drawImage(img,0,0,W,H);
+  x.fillStyle='#8b98b3';x.font='20px "IBM Plex Sans",sans-serif';x.fillText('EGRISS · SDG indicators for refugees, IDPs and stateless people · egrisstats.github.io/gain_sdg_workstream',18,H+29);
+  cv.toBlob(b=>saveBlob(b,name),'image/png');
+}
+function dlbars(){document.querySelectorAll('[data-dl]').forEach(el=>{
+  if(el.querySelector(':scope > .dlbar'))return;const k=el.dataset.dl,svg=el.querySelector('svg'),tb=el.querySelector('table');if(!svg&&!tb&&!DLCSV[k])return;
+  const b=document.createElement('div');b.className='dlbar';b.innerHTML=(svg?'<button data-png>↓ Image (PNG)</button>':'')+(DLCSV[k]||tb?'<button data-csv>↓ Data (CSV)</button>':'');
+  b.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-png')){t.disabled=true;svgPng(el.querySelector('svg'),dlName(k)+'.png').finally(()=>t.disabled=false)}
+    else saveBlob(new Blob(['\ufeff'+csvOf(DLCSV[k]?DLCSV[k]():tableRows(el.querySelector('table')))],{type:'text/csv;charset=utf-8'}),dlName(k)+'.csv')};
+  el.appendChild(b)})}
+new MutationObserver(()=>{clearTimeout(dlbars.t);dlbars.t=setTimeout(dlbars,120)}).observe(document.body,{childList:true,subtree:true});
+function missing(){
+  const f=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+' million':n>=1e3?Math.round(n/1e3).toLocaleString('en')+' thousand':n.toLocaleString('en');
+  const G=D.gaps,tot=G.reduce((s,x)=>s+x.pop.reduce((a,b)=>a+b,0),0);
+  $('#gaplead').innerHTML=`The ${G.length} countries with the largest displaced and stateless populations that have no SDG values on this site yet: ${f(tot)} people. For each, the statistics office to approach and the organisations already working on data for displaced people there.`;
+  const L=['Refugees and asylum seekers','IDPs','Stateless','Others in need of international protection'];
+  $('#gtb').innerHTML=G.map(x=>`<tr><td><b>${E(x.n)}</b>${D.vnrIso.has(x.iso)?' <span class="vbadge">VNR 2027</span>':''}</td>
+    <td><b style="color:#fff">${f(x.pop.reduce((a,b)=>a+b,0))}</b>${x.pop.map((v,j)=>v?`<small style="display:block">${L[j]}: ${f(v)}</small>`:'').join('')}</td>
+    <td>${E(x.nso||'–')}</td>
+    <td>${x.ex.length?x.ex.slice(0,4).map(e=>`<small style="display:block;margin-bottom:4px"><b style="color:var(--soft)">${E(e[2])}</b>, ${E(e[0]||'')}: ${e[4]?`<a href="${E(e[4])}">${E(e[1])}</a>`:E(e[1])}${e[3]?` <span style="color:var(--dim)">(${E(e[3])})</span>`:''}</small>`).join('')+(x.ex.length>4?`<small>and ${x.ex.length-4} more</small>`:''):'<small>No GAIN example yet</small>'}
+      ${x.idq.length?`<small style="display:block;color:var(--gold)">ID Questions: ${x.idq.length} questionnaire${x.idq.length>1?'s':''} in the question bank</small>`:''}</td></tr>`).join('');
+}
+function heat(){
+  const cols=D.pri,cs=D.cs.filter(c=>D.byC.get(c).some(r=>cols.includes(r.i))),sc=colScale();
+  $('#hm').innerHTML=`<thead><tr><th>Country</th>${cols.map(i=>`<th><button class="hmh" data-hi="${i}" title="${E(D.name[i])}">${GI(g(i))}<span>${i}</span></button></th>`).join('')}</tr></thead><tbody>${cs.map(c=>{const rs=D.byC.get(c);
+    return `<tr><td><a href="#country-${slug(c)}">${E(c)}</a></td>${cols.map(i=>{const x=rs.filter(r=>r.i===i);if(!x.length)return '<td></td>';const v=x[0].v;
+      return `<td><span class="hc" style="background:${sc(v)};color:${v>55?'#0a1430':'#fff'}" title="${E(x.map(r=>r.pop+': '+pct(r.v)).join(' · '))}">${Math.round(v)}${x.length>1?'<sup>+</sup>':''}</span></td>`}).join('')}</tr>`}).join('')}</tbody>`;
+  $('#hm').onclick=e=>{const b=e.target.closest('[data-hi]');if(b)location.hash='indicator-'+b.dataset.hi.replace(/\./g,'-')};
+}
 function idetail(){
   document.querySelectorAll('#icards .icard,#iother .chip').forEach(b=>b.classList.toggle('on',b.dataset.i===curI));
   if(!curI){$('#idetail').innerHTML='';return}
@@ -552,7 +627,8 @@ function idetail(){
   $('#idetail').innerHTML=`<div class="hcard" style="border-left-color:${gc(curI)}"><div class="lbl" style="color:${gc(curI)}">Goal ${g(curI)} · SDG ${E(curI)}${D.pri.includes(curI)?' · EGRISS priority':''}</div><h2 style="margin-top:4px">${E(D.name[curI])}</h2>
    ${k?`<div class="defs"><div><span class="lbl">Who is counted</span><p>${E(k.numerator)}</p></div><div><span class="lbl">Out of</span><p>${E(k.denominator)}</p></div></div><p class="small"><b style="color:var(--soft)">Official definition:</b> ${E(k.official)}</p>${k.check?`<p class="note">${E(k.check)}</p>`:''}`:''}
    ${rs.length?`<p class="lead" style="margin-top:10px">${rs.length} value${rs.length>1?'s':''} in ${new Set(rs.map(r=>r.C)).size} countries.</p>`:`<p class="note" style="margin-top:10px">No value yet. None of the surveys or reports found so far measures this for a displaced group. The outreach tab lists the sources that could.</p>`}</div>
-   ${rs.length?`<div class="card" style="margin-top:10px">${KEY}${rs.map(r=>vrow(r,true)).join('')}</div>`:''}
+   ${rs.length?`<div class="card" data-dl="indicator" style="margin-top:10px"><div class="lbl">Across countries, from highest to lowest</div><div class="xhead"><span></span><span style="display:flex;justify-content:space-between"><span>0%</span><span>100%</span></span><span>Displaced minus comparison</span></div>${rs.slice().sort((a,b)=>b.v-a.v).map(xrow).join('')}<div style="margin-top:10px">${KEY}</div></div>
+   <details class="card" style="margin-top:10px"><summary>Every value with its source</summary>${rs.map(r=>vrow(r,true)).join('')}</details>`:''}
    ${k?`<div class="btns"><button class="btn" id="tok">See how these values were calculated</button></div>`:''}`;
   $('#tok')?.addEventListener('click',()=>{curK=curI;kchips();location.hash='calculated'});
   $('#idetail').scrollIntoView({block:'start'});
@@ -574,7 +650,7 @@ function kchips(){
 }
 const BL=()=>{const L=[];const b=D.below;
   Object.keys(b.maps).forEach(i=>b.surveys[i]&&L.push([i,b.names[i],'map']));
-  ['KEN','RWA','MWI'].forEach(i=>D.gen[i]&&L.push([i,{KEN:'Kenya',RWA:'Rwanda',MWI:'Malawi'}[i],'gen']));
+  Object.keys(D.gen).forEach(k=>{const G=D.gen[k],i=G.iso||k;L.push([k,G.cname+(L.some(x=>x[0]===i)?', whole population':''),'gen'])});
   Object.keys(b.names).forEach(i=>{if(!L.some(x=>x[0]===i))L.push([i,b.names[i],'tab'])});return L};
 function bchips(){
   const L=BL();curB=curB||L[0][0];if(!L.some(x=>x[0]===curB))curB=L[0][0];
@@ -598,7 +674,7 @@ function bsrc(iso){const b=D.below;
   if(b.maps[iso]&&b.surveys[iso]){const S=b.surveys[iso],V=b.values[iso]||{},al=S.alias||{};
     return {codes:Object.keys(V),groups:S.g,gfor:c=>S.g.filter(x=>Object.keys(V[c].areas).some(k=>k.endsWith('|'+x))),map:b.maps[iso],what:`${S.survey}, by ${S.unit}`,
       val:(c,n,gp)=>{const A=V[c].areas,x=A[(al[n]||n)+'|'+gp]||A[n+'|'+gp];return x?x[0]:null}}}
-  const G=D.gen[iso];if(G&&G.map)return {codes:Object.keys(G.ind),groups:['Whole population ✱'],map:G.map,what:`Whole population ✱, Demographic and Health Survey ${G.year}, by area`,val:(c,n)=>G.ind[c].vals[n]??null,whole:1};
+  const G=D.gen[iso];if(G&&G.map)return {codes:Object.keys(G.ind),groups:['Whole population ✱'],map:G.map,what:`Whole population ✱, ${G.name||'Demographic and Health Survey '+G.year}, by area`,val:(c,n)=>G.ind[c].vals[n]??null,whole:1};
   return null}
 function bindTips(){
   const tip=$('#tip');$('#bmap').querySelectorAll('path.ar').forEach(p=>{p.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.textContent=p.dataset.t};p.onmouseleave=()=>tip.style.display='none'});
@@ -609,13 +685,13 @@ function campDots(names){
 }
 function indPicker(codes,cur,attr){return `<div class="chips" style="margin:10px 0">${codes.map(c=>`<button class="chip${c===cur?' on':''}" ${attr}="${c}"><i style="background:${gc(c)}"></i>${c} ${E(D.name[c]||'')}</button>`).join('')}</div>`}
 function genView(iso,name){
-  const G=D.gen[iso],codes=Object.keys(G.ind);if(!codes.includes(bInd))bInd=codes[0];const I=G.ind[bInd];
+  const G=D.gen[iso],codes=Object.keys(G.ind),key=iso;iso=G.iso||iso;if(!codes.includes(bInd))bInd=codes[0];const I=G.ind[bInd];
   const campN=Object.entries(G.camps||{});
-  $('#bdetail').innerHTML=`<div class="grid2"><div class="card"><div class="lbl">${E(name)} · whole population ✱ by area, DHS ${E(G.year)}</div>${indPicker(codes,bInd,'data-gi')}<div id="bmap" class="kmap">${mapSvg(G.map,n=>I.vals[n],(n,v)=>`${n}: ${v==null?'no value':pct(v)+' of '+I.what}${G.camps?.[n]?` · ${G.camps[n][0]} camp${G.camps[n][0]>1?'s':''} or sites`:''}`,'Area with refugee camps or sites',iso)}</div></div>
-   <div><div class="hcard"><h3>${E(D.name[bInd]||bInd)}: ${E(I.what)}</h3><p class="lead" style="font-size:14px">Whole population of each area, from the ${E(G.survey.replace(/(\d{4})DHS/,' $1 DHS'))}. National: <b style="color:#fff">${pct(I.nat)}</b>. The camps show where refugees live; the survey does not separate them.</p></div>
+  $('#bdetail').innerHTML=`<div class="grid2"><div class="card"><div class="lbl">${E(name)} · whole population ✱ by area, ${E(G.name||'DHS '+G.year)}</div>${indPicker(codes,bInd,'data-gi')}<div id="bmap" class="kmap">${mapSvg(G.map,n=>I.vals[n],(n,v)=>`${n}: ${v==null?'no value':pct(v)+' of '+I.what}${G.camps?.[n]?` · ${G.camps[n][0]} camp${G.camps[n][0]>1?'s':''} or sites`:''}`,'Area with refugee camps or sites',iso)}</div></div>
+   <div><div class="hcard"><h3>${E(D.name[bInd]||bInd)}: ${E(I.what)}</h3><p class="lead" style="font-size:14px">Whole population of each area, from the ${E(G.name||G.survey.replace(/(\d{4})DHS/,' $1 DHS'))}. National: <b style="color:#fff">${pct(I.nat)}</b>. The camps show where refugees live; the survey does not separate them.</p></div>
    <div class="card" style="margin-top:10px"><table><thead><tr><th>Areas with camps</th><th>Whole population</th><th>Camps or sites</th></tr></thead><tbody>${campN.map(([n,[k,L]])=>`<tr><td><b>${E(n)}</b></td><td>${pct(I.vals[n])}</td><td>${k} <small>${E(L.slice(0,4).join(', '))}${L.length>4?'…':''}</small></td></tr>`).join('')}</tbody></table></div>
-   <p class="note">✱ Not a value for refugees. The Demographic and Health Survey covers everyone living in the area. Source: <a href="https://www.statcompiler.com/">DHS STATcompiler</a>.</p></div></div>`;
-  $('#bdetail').querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{bInd=b.dataset.gi;genView(iso,name)});
+   <p class="note">✱ Not a value for refugees. The survey covers everyone living in the area. Source: <a href="https://www.statcompiler.com/">DHS STATcompiler</a>.</p></div></div>`;
+  $('#bdetail').querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{bInd=b.dataset.gi;genView(key,name)});
   bindTips();campDots(campN.map(x=>x[0]));
 }
 function fdsView(iso,name){
