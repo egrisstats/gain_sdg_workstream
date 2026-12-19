@@ -27,6 +27,8 @@
   {"country": "Zambia", "sdg": "2.1.2", "value": "76%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "76%", "year": "2025", "source": "UNHCR ZAM FDS"},
   {"country": "Zambia", "sdg": "6.1.1", "value": "98%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "75%", "year": "2025", "source": "UNHCR ZAM FDS"},
   {"country": "Zambia", "sdg": "6.2.1", "value": "75%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "29%", "year": "2025", "source": "UNHCR ZAM FDS"},
+  {"country": "Zambia", "sdg": "16.9.1", "value": "72%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "24%", "year": "2025", "source": "UNHCR ZAM FDS"},
+  {"country": "Zambia", "sdg": "4.1.2", "value": "88%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "81%", "year": "2025", "source": "UNHCR ZAM FDS"},
   {"country": "Zambia", "sdg": "7.1.1", "value": "24%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "13%", "year": "2025", "source": "UNHCR ZAM FDS"},
   {"country": "Kenya", "sdg": "6.1.1", "value": "99%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "100%", "year": "2021", "source": "WB-UNHCR KEN RHHS"},
   {"country": "Kenya", "sdg": "6.2.1", "value": "97%", "how": "calculated", "layer": "displaced", "population": "Refugees", "host": "94%", "year": "2021", "source": "WB-UNHCR KEN RHHS"},
