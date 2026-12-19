@@ -126,11 +126,48 @@ for k, o in STATE_MAPS.items():
     below["values"][k] = {c: {"nat": {}, "areas": A} for c, A in T["ind"].items()}
     del below["tables"][k]
 
+# Cameroon, Mozambique, Somalia, Bangladesh: outlines made once by tools/mk_area_maps.py
+AM = J("area_maps.json")
+GRP = {"CMR": ["IDP household", "Non-displaced household"], "MOZ": ["IDPs in Camps", "IDPs in HC", "Non-displaced Household"],
+       "SOM": ["IDP", "Host"], "BGD": ["Refugee camp", "Host"]}
+for k, m in AM.items():
+    T = below["tables"].get(k)
+    if not T or k in below["maps"]:
+        continue
+    lv = [l for l in below["levels"] if l["country"] == below["names"][k]]
+    lv = next((l for l in lv if l["status"] == "calc"), lv[0] if lv else {"survey": ""})
+    nm, al = T.get("names") or {}, m.get("alias") or {}
+    key = lambda a: al.get(nm.get(a, a), nm.get(a, a))
+    below["maps"][k] = {"areas": m["areas"], "vb": m.get("vb"), "src": m["src"]}
+    below["surveys"][k] = {"name": below["names"][k], "survey": lv["survey"], "g": GRP[k], "unit": T["unit"], "alias": {},
+                           "wtxt": "", "note": lv.get("note", "").replace(" Areas are codes without names.", "")}
+    below["values"][k] = {c: {"nat": {}, "areas": {key(x.split("|")[0]) + "|" + x.split("|")[1]: v for x, v in A.items() if not x.startswith("Unknown|")}}
+                          for c, A in T["ind"].items()}
+    del below["tables"][k]
+
+# Pakistan: whole population by province from the DHS 2017-18, as one more group on the survey map
+PKD = J("dhs_pakistan_2017.json"); WG = "Whole population ✱ (DHS 2017-18)"
+if "PAK" in below["surveys"] and WG not in below["surveys"]["PAK"]["g"]:
+    below["surveys"]["PAK"]["g"].append(WG)
+    below["surveys"]["PAK"]["dhs"] = {"group": WG, "note": PKD["about"]}
+    for c, o in PKD["ind"].items():
+        V = below["values"]["PAK"].get(c)
+        if not V:
+            continue
+        V["nat"][WG] = [o["nat"], None]
+        for a, v in o["vals"].items():
+            V["areas"][a + "|" + WG] = [v, None]
+
 # displaced people in every country, for the map of where values are missing
 popd = {k: [v["name"], v["ref"] + v["asy"], v["idps"], v["sta"], v["oip"]]
         for k, v in J("displacement_population_all_countries.json").items() if v["total"] > 0}
 
-D = {"rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev, "popd": popd,
+# where each country's refugees come from (top 5), for the country pages
+orig = {k: v[:5] for k, v in J("refugee_origins_by_country.json").items() if k in set(ISO.values())}
+
+cover = {v["iso"]: v["pops"] for v in J("idq_population_overlay.json").values()}
+
+D = {"cover": cover, "orig": orig, "rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev, "popd": popd,
      "calc": J("sdg_calculations.json")["indicators"], "below": below,
      "gen": gen, "vnr": J("vnr_2027.json"), "out": out, "ds": J("sdg_datasets.json")["datasets"]}
 json.dump(D, open(P("site", "sdg.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -1,0 +1,46 @@
+{
+ "about": "Whole-population values by province from the Pakistan Demographic and Health Survey 2017-18 (published tables, DHS Program API: api.dhsprogram.com/rest/dhs/data, survey PK2017DHS, subnational breakdown). Khyber Pakhtunkhwa here excludes the former Federally Administered Tribal Areas, which the survey reports separately.",
+ "survey": "Pakistan DHS 2017-18",
+ "url": "https://www.statcompiler.com/",
+ "ind": {
+  "6.1.1": {
+   "what": "people with basic drinking water",
+   "vals": {
+    "Punjab": 96.3,
+    "Sindh": 89.3,
+    "Khyber-Pakhtunkhwa": 84.5,
+    "Balochistan": 77.8,
+    "Gilgit-Baltistan": 79.7,
+    "Islamabad": 92,
+    "Azad Kashmir": 72
+   },
+   "nat": 91
+  },
+  "6.2.1": {
+   "what": "people with basic sanitation",
+   "vals": {
+    "Punjab": 76.6,
+    "Sindh": 61,
+    "Khyber-Pakhtunkhwa": 71.3,
+    "Balochistan": 67.8,
+    "Gilgit-Baltistan": 92.3,
+    "Islamabad": 94.8,
+    "Azad Kashmir": 78.5
+   },
+   "nat": 71.1
+  },
+  "7.1.1": {
+   "what": "people with electricity at home",
+   "vals": {
+    "Punjab": 94.8,
+    "Sindh": 87.4,
+    "Khyber-Pakhtunkhwa": 94.9,
+    "Balochistan": 85.9,
+    "Gilgit-Baltistan": 100,
+    "Islamabad": 97.3,
+    "Azad Kashmir": 97.7
+   },
+   "nat": 92.2
+  }
+ }
+}

@@ -76,6 +76,7 @@ input[type=search],select{width:100%;min-height:44px;padding:0 12px;font-size:16
 #map.gapm .vnr{display:none}#map.gapm .has{fill:#1b3566!important;cursor:default}
 .gapl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.gapl span{border:1px solid rgba(240,102,103,.5);border-radius:3px;padding:3px 8px;font-size:12.5px;color:var(--soft)}.gapl b{color:#fff;font-weight:600}
 .kmap .seg button{padding:5px 10px;font-size:12.5px}
+.obar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px;margin:3px 0;color:var(--soft)}.obar i{display:block;height:8px;background:var(--sdg);border-radius:1px}.obar b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--soft);margin-top:10px;align-items:center}
 .mleg i{display:inline-block;width:70px;height:8px;border-radius:1px;vertical-align:middle;margin:0 6px}
@@ -176,7 +177,7 @@ details.chg ul{margin:8px 0 0;padding-left:18px}
 .kmap .relief{pointer-events:none}.kmap .relief.ov{mix-blend-mode:soft-light;opacity:.75}
 .kmap text.nl{font:italic 11px var(--body);fill:#8b98b3;paint-order:stroke;stroke:#0a1430;stroke-width:3px;pointer-events:none}
 .kmap path.ar{stroke:rgba(10,20,48,.55);stroke-width:.8}.kmap path.ar.na{fill-opacity:1}.kmap path.ar:hover{stroke:#fff;stroke-width:1.6}
-.kmap .pr{fill:#7df3f7}.kmap .pi{fill:#ffd166}.kmap .po{fill:#c3cbdb}.kmap .pt{stroke:#0a1430;stroke-width:.7}
+.kmap .pr{fill:#7df3f7}.kmap .pi{fill:#ffd166}.kmap .po{fill:#c3cbdb}.kmap .pt{stroke:#0a1430;stroke-width:.7;vector-effect:non-scaling-stroke}.kmap path.ar,.kmap .landline,.kmap .nearline{vector-effect:non-scaling-stroke}
 .kmap circle.camp{fill:#0a1430;stroke:#fff;stroke-width:2;pointer-events:none}
 .chart{display:flex;flex-direction:column;gap:5px;margin-top:10px}
 .crow2{display:grid;grid-template-columns:26px minmax(0,8.5em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:13px;color:var(--soft)}
@@ -454,13 +455,13 @@ function relMap(iso,areas,o={}){
   const tint=(id,t)=>`<filter id="${id}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="${t[0]}"/><feFuncG type="table" tableValues="${t[1]}"/><feFuncB type="table" tableValues="${t[2]}"/></feComponentTransfer></filter>`;
   const k=iso+(o.id||''),img=(cp,cls,f)=>`<image class="relief ${cls}" href="site/relief/${iso}.jpg" x="0" y="0" width="${m.w}" height="${m.h}" preserveAspectRatio="none" clip-path="url(#rc${cp}-${k})"${f?` filter="url(#rt${cp}-${k})"`:''}/>`;
   const pc=gp=>gp===0||gp===3?'pr':gp===2?'pi':'po';
-  const VBX={NOR:'160 250 240 300'};
-  return `<svg viewBox="${VBX[iso]||'0 0 '+m.w+' '+m.h}" role="img" aria-label="Relief map of ${E(o.name||iso)}"><defs><clipPath id="rcl-${k}"><path d="${m.land}"/></clipPath>${m.near?`<clipPath id="rcn-${k}"><path d="${m.near}"/></clipPath>`:''}<pattern id="nah-${k}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#132247"/><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(207,224,244,.32)" stroke-width="1.4"/></pattern>${tint('rtl-'+k,['.02 .086 .27','.035 .149 .38','.11 .31 .60'])}${tint('rtn-'+k,['.02 .063 .17','.04 .11 .24','.11 .25 .42'])}</defs>
-  ${m.near&&!VBX[iso]?`<path class="near" d="${m.near}"/>${img('n','nb',1)}<path class="nearline" d="${m.near}"/>`:''}<path class="land" d="${m.land}"/>${img('l','base',1)}
+  const VBX={NOR:'160 250 240 300'},vb=o.vb||VBX[iso];const zf=vb?Math.max(.2,(+vb.split(' ')[2])/m.w):1;
+  return `<svg viewBox="${vb||'0 0 '+m.w+' '+m.h}" role="img" aria-label="Relief map of ${E(o.name||iso)}"><defs><clipPath id="rcl-${k}"><path d="${m.land}"/></clipPath>${m.near?`<clipPath id="rcn-${k}"><path d="${m.near}"/></clipPath>`:''}<pattern id="nah-${k}" width="${6*zf}" height="${6*zf}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${6*zf}" height="${6*zf}" fill="#132247"/><line x1="0" y1="0" x2="0" y2="${6*zf}" stroke="rgba(207,224,244,.32)" stroke-width="${1.4*zf}"/></pattern>${tint('rtl-'+k,['.02 .086 .27','.035 .149 .38','.11 .31 .60'])}${tint('rtn-'+k,['.02 .063 .17','.04 .11 .24','.11 .25 .42'])}</defs>
+  ${m.near&&!(VBX[iso])?`<path class="near" d="${m.near}"/>${img('n','nb',1)}<path class="nearline" d="${m.near}"/>`:''}<path class="land" d="${m.land}"/>${img('l','base',1)}
   ${(areas||[]).map(a=>`<path class="ar${a.v==null?' na':''}" d="${a.d}" fill="${a.v!=null?a.fill:`url(#nah-${k})`}" data-n="${E(a.n)}" data-t="${E(a.tip)}"></path>`).join('')}
   ${img('l','ov',0)}<path class="landline" d="${m.land}"/>
   ${(m.nlab||[]).map(l=>`<text class="nl" x="${l[0]}" y="${l[1]}" text-anchor="middle">${E(l[2])}</text>`).join('')}
-  ${o.pts?m.pts.map(p=>`<circle class="pt ${pc(p[2])}" cx="${p[0]}" cy="${p[1]}" r="${m.pts.length>150?2:3}">${p[4]?`<title>${E(p[4])}</title>`:''}</circle>`).join(''):''}<g class="campg"></g></svg>`;
+  ${o.pts?m.pts.map(p=>`<circle class="pt ${pc(p[2])}" cx="${p[0]}" cy="${p[1]}" r="${((m.pts.length>150?2:3)*(vb?Math.max(.25,(+vb.split(' ')[2])/m.w*1.6):1)).toFixed(2)}">${p[4]?`<title>${E(p[4])}</title>`:''}</circle>`).join(''):''}<g class="campg"></g></svg>`;
 }
 const GI=n=>`<img class="gi" src="sdg/${n}.png" alt="SDG ${n}" title="Goal ${n}" width="34" height="34">`;
 function cmpLabel(r){const c=r.cmp;if(!c)return '';return c.kind==='nat'?`Whole country ✱`:c.kind==='same'?'Whole population, same source':'Host population'}
@@ -484,13 +485,20 @@ function ways(){
   const Wy=[['countries','Values by country',`${D.byC.size} countries, each with its values, comparisons and report pages.`],['indicators','The 14 priority indicators','Which have values, where, and what the official definition asks for.'],['calculated','How values were calculated',`${D.calc.reduce((a,i)=>a+i.rows.length,0)} survey calculations, each checked against the published figure.`],['below','Below country level',`Province, state or county values for ${BL().length} countries, ${BL().filter(x=>x[2]!=='tab').length} of them on a map.`],['vnr','Voluntary National Reviews 2027',`${Object.keys(D.vnr.countries).length} countries present in July 2027. What this site holds for each.`],['data','Data and downloads','The values, the method record and the scripts, as files.']];
   $('#ways').innerHTML=Wy.map(([k,t,s])=>`<a class="way" href="#${k}"><b>${t} →</b>${s}</a>`).join('');
 }
+function whoHtml(iso){
+  const P=D.cover[iso]||[],O=D.orig[iso]||[];if(!P.length&&!O.length)return '';
+  const f=n=>n.toLocaleString('en'),mx=d3.max(O,o=>o.n)||1;
+  return `<div class="card"><div class="lbl">Who lives here</div>
+   ${P.length?`<table style="margin-top:6px"><tbody>${P.map(p=>`<tr><td><b>${E(p.group)}</b><br><small>${E(p.src)}, ${E(p.year)}</small></td><td style="text-align:right">${f(p.size)}</td><td>${p.covered?'<span style="color:var(--tealhi)">● values here</span>':'<span style="color:#f06667">○ no values yet</span>'}</td></tr>`).join('')}</tbody></table>`:''}
+   ${O.length?`<div class="lbl" style="margin-top:12px">Where refugees come from</div><div style="margin-top:6px">${O.map(o=>`<div class="obar"><span>${E(o.o)}</span><i style="width:${Math.max(2,o.n/mx*100)}%"></i><b>${f(o.n)}</b></div>`).join('')}</div><p class="small" style="margin-top:6px">Refugees and asylum seekers, five largest countries of origin. Source: UNHCR.</p>`:''}</div>`;
+}
 let cmI=null,cmG=null;
 function cmapHtml(iso,c){
   const B=bsrc(iso);if(!B)return relMap(iso,null,{pts:1,name:c,id:'c'});
-  if(!B.codes.includes(cmI))cmI=B.codes[0];if(!B.groups.includes(cmG))cmG=B.groups[0];const cs=colScale();
+  if(!B.codes.includes(cmI))cmI=B.codes[0];const GS=B.gfor?B.gfor(cmI):B.groups;if(!GS.includes(cmG))cmG=GS[0];const cs=colScale();
   const areas=B.map.areas.map(a=>{const v=B.val(cmI,a.n,cmG);return {n:a.n,d:a.d,v,fill:v!=null?cs(v):null,tip:`${a.n}: ${v==null?'no value':pct(v)} · ${cmG}`}});
-  return `<div class="lbl" style="margin-bottom:6px">${E(B.what)}</div><div class="mchips">${B.codes.map(x=>`<button class="chip${x===cmI?' on':''}" data-ci="${x}"><i style="background:${gc(x)}"></i>${x} ${E(D.name[x]||'')}</button>`).join('')}</div>${B.groups.length>1?`<div class="seg" style="margin-bottom:8px">${B.groups.map(x=>`<button class="${x===cmG?'on':''}" data-cg="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}
-    ${relMap(iso,areas,{pts:1,name:c,id:'c'})}${LEGEND()}${B.whole?'<p class="small">✱ Everyone living in the area, not only refugees. The points show where refugees live.</p>':''}`;
+  return `<div class="lbl" style="margin-bottom:6px">${E(B.what)}</div><div class="mchips">${B.codes.map(x=>`<button class="chip${x===cmI?' on':''}" data-ci="${x}"><i style="background:${gc(x)}"></i>${x} ${E(D.name[x]||'')}</button>`).join('')}</div>${GS.length>1?`<div class="seg" style="margin-bottom:8px;flex-wrap:wrap">${GS.map(x=>`<button class="${x===cmG?'on':''}" data-cg="${E(x)}">${E(x)}</button>`).join('')}</div>`:''}
+    ${relMap(iso,areas,{pts:1,name:c,id:'c',vb:B.map.vb})}${LEGEND()}${B.whole?'<p class="small">✱ Everyone living in the area, not only refugees. The points show where refugees live.</p>':''}`;
 }
 function bindCmap(iso,c){const box=$('#cmap');if(!box)return;const tip=$('#tip');
   box.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{cmI=b.dataset.ci;redrawCmap(iso,c)});
@@ -516,6 +524,7 @@ function cdetail(){
     <div class="grid2" style="margin-top:12px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
      <div style="display:flex;flex-direction:column;gap:10px;position:sticky;top:70px">
       <div class="card kmap" id="cmap">${cmapHtml(iso,c)}<div class="mleg">${pk.has('pr')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#7df3f7"></i>Refugee or asylum-seeker location</span>':''}${pk.has('pi')?'<span><i style="width:9px;height:9px;border-radius:50%;background:#ffd166"></i>IDP location</span>':''}<span class="small">Locations from GAIN examples</span></div></div>
+      ${whoHtml(iso)}
       ${D.vnrIso.has(iso)?`<div class="vnrbox"><div class="lbl">Behind these values · VNR 2027</div><p style="margin-top:6px;color:var(--soft)">${E(c)} presents its Voluntary National Review at the ${E(D.vnr.forum)}. These ${N} values could feed it.</p><div class="btns"><a class="btn" href="vnr/${slug(c==='State of Palestine'?'palestine':c)}/">See how they could appear in the review</a></div></div>`:''}
      </div>
      <div>
@@ -577,17 +586,17 @@ function bchips(){
   tabView(iso,name);
 }
 let bInd=null,bGrp=null;
-const RAMP=['#1d3f78','#2a8f99','#8fe0e4','#f7efb0'];
+const RAMP=['#5468d4','#2fa4ae','#8fe0e4','#f7efb0'];
 function colScale(){return d3.scaleLinear([0,33,66,100],RAMP).clamp(true)}
 const LEGEND=(extra='')=>`<div class="mleg">0%<i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i>100%${extra}<span><i style="width:16px;height:11px;background:repeating-linear-gradient(45deg,#132247 0 3px,rgba(207,224,244,.45) 3px 4.4px)"></i>No value or not sampled</span></div>`;
 function mapSvg(m,valOf,tipOf,camps,iso){
   const cs=colScale();
-  return relMap(iso,m.areas.map(a=>{const v=valOf(a.n);return {n:a.n,d:a.d,v,fill:v!=null?cs(v):null,tip:tipOf(a.n,v)}}),{id:'b'})+LEGEND(`<span><i style="width:10px;height:10px;border-radius:50%;background:#0a1430;border:2px solid #fff"></i>${camps}</span>`);
+  return relMap(iso,m.areas.map(a=>{const v=valOf(a.n);return {n:a.n,d:a.d,v,fill:v!=null?cs(v):null,tip:tipOf(a.n,v)}}),{id:'b',vb:m.vb})+LEGEND(`<span><i style="width:10px;height:10px;border-radius:50%;background:#0a1430;border:2px solid #fff"></i>${camps}</span>`);
 }
 // values below country level for a country, in one shape for the country page and the section
 function bsrc(iso){const b=D.below;
   if(b.maps[iso]&&b.surveys[iso]){const S=b.surveys[iso],V=b.values[iso]||{},al=S.alias||{};
-    return {codes:Object.keys(V),groups:S.g,map:b.maps[iso],what:`${S.survey}, by ${S.unit}`,
+    return {codes:Object.keys(V),groups:S.g,gfor:c=>S.g.filter(x=>Object.keys(V[c].areas).some(k=>k.endsWith('|'+x))),map:b.maps[iso],what:`${S.survey}, by ${S.unit}`,
       val:(c,n,gp)=>{const A=V[c].areas,x=A[(al[n]||n)+'|'+gp]||A[n+'|'+gp];return x?x[0]:null}}}
   const G=D.gen[iso];if(G&&G.map)return {codes:Object.keys(G.ind),groups:['Whole population ✱'],map:G.map,what:`Whole population ✱, Demographic and Health Survey ${G.year}, by area`,val:(c,n)=>G.ind[c].vals[n]??null,whole:1};
   return null}
@@ -611,16 +620,16 @@ function genView(iso,name){
 }
 function fdsView(iso,name){
   const S=D.below.surveys[iso],V=D.below.values[iso]||{},codes=Object.keys(V);if(!codes.includes(bInd))bInd=codes[0];
-  const grps=S.g;if(!grps.includes(bGrp))bGrp=grps[0];const A=V[bInd].areas,al=S.alias||{};
+  const A=V[bInd].areas,al=S.alias||{},grps=S.g.filter(x=>Object.keys(A).some(k=>k.endsWith('|'+x)));if(!grps.includes(bGrp))bGrp=grps[0];
   const val=n=>{const k=(al[n]||n)+'|'+bGrp,x=A[k]||A[n+'|'+bGrp];return x?x[0]:null};
   const nn=n=>{const k=(al[n]||n)+'|'+bGrp,x=A[k]||A[n+'|'+bGrp];return x?x[1]:null};
   const nat=V[bInd].nat||{};
   $('#bdetail').innerHTML=`<div class="grid2"><div class="card"><div class="lbl">${E(name)} · ${E(S.survey)} · by ${E(S.unit)}</div>${indPicker(codes,bInd,'data-fi')}
    <div class="chips" style="margin-bottom:10px">${grps.map(x=>`<button class="chip${x===bGrp?' on':''}" data-fg="${E(x)}">${E(x)}</button>`).join('')}</div>
-   <div id="bmap" class="kmap">${mapSvg(D.below.maps[iso],val,(n,v)=>`${n}: ${v==null?'not sampled':pct(v)+' · '+nn(n)+' records'}`,'Camp',iso)}</div></div>
-   <div><div class="hcard"><h3>${E(D.name[bInd]||bInd)}</h3><p class="lead" style="font-size:14px">Calculated from the survey file with the same definition as the national value, ${E(S.wtxt||'using the '+(S.wl||'survey weight'))}.</p>
+   <div id="bmap" class="kmap">${mapSvg(D.below.maps[iso],val,(n,v)=>`${n}: ${v==null?'not sampled':pct(v)+(nn(n)==null?' · whole population, DHS 2017-18':' · '+nn(n)+' records')}`,'Camp',iso)}</div></div>
+   <div><div class="hcard"><h3>${E(D.name[bInd]||bInd)}</h3><p class="lead" style="font-size:14px">Calculated from the survey file with the same definition as the national value${S.wtxt===''?'':', '+E(S.wtxt||'using the '+(S.wl||'survey weight'))}.${S.note?' '+E(S.note):''}${S.dhs&&grps.includes(S.dhs.group)?`<br><small>✱ ${E(S.dhs.note)} A different survey and year from the refugee values: use it for context.</small>`:''}${D.below.maps[iso].src?`<br><small>${E(D.below.maps[iso].src)}</small>`:''}</p>
    <div class="bars2" style="margin-top:10px">${grps.filter(x=>nat[x]).map((x,j)=>`<span class="bar"><span>${E(x)}, national</span><span class="t"><i style="width:${nat[x][0]}%;background:${j?'#cfe0f4':gc(bInd)}"></i></span><b>${pct(nat[x][0])}</b></span>`).join('')}</div></div>
-   <div class="card" style="margin-top:10px"><table><thead><tr><th>${E(S.unit)}</th>${grps.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${[...new Set(Object.keys(A).map(k=>k.split('|')[0]))].sort().map(a=>`<tr><td><b>${E(a)}</b></td>${grps.map(x=>{const y=A[a+'|'+x];return `<td>${y?`${pct(y[0])} <small>n=${y[1].toLocaleString('en')}</small>${y[1]<50?' <small style="color:var(--gold)">small</small>':''}`:'<small>not sampled</small>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+   <div class="card" style="margin-top:10px"><table><thead><tr><th>${E(S.unit)}</th>${grps.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${[...new Set(Object.keys(A).map(k=>k.split('|')[0]))].sort().map(a=>`<tr><td><b>${E(a)}</b></td>${grps.map(x=>{const y=A[a+'|'+x];return `<td>${y?`${pct(y[0])} ${y[1]==null?'<small>DHS</small>':`<small>n=${y[1].toLocaleString('en')}</small>${y[1]<50?' <small style="color:var(--gold)">small</small>':''}`}`:'<small>not sampled</small>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
    <p class="small" style="margin-top:8px">n is the number of records. Values from fewer than 50 records are marked small; read them with care.</p></div></div>`;
   $('#bdetail').querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{bInd=b.dataset.fi;fdsView(iso,name)});
   $('#bdetail').querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{bGrp=b.dataset.fg;fdsView(iso,name)});
