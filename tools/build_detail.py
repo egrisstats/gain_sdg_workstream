@@ -37,7 +37,7 @@ num = lambda n: format(int(n), ",")
 pct = lambda v: "" if v is None else ("%s%%" % (round(v * 10) / 10)).replace(".0%", "%")
 plural = lambda n, one, many: "%s %s" % (num(n), one if n == 1 else many)
 IND = {i["code"]: i for i in calc["indicators"]}
-PORTAL = "https://mitrovif.github.io/egriss-portal/"
+PORTAL = "https://egrisstats.github.io/egriss-portal/"
 
 CHECK = {"ok": ("ok", "Checked", "The recalculation from the survey file gives the published value."),
          "near": ("tbc", "Within 1 point", "The recalculation is within one percentage point of the published value."),

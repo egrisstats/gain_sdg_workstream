@@ -5,7 +5,7 @@ Paste or attach this file (with the CSVs in `data/`) to give Claude the full pic
 ## What this is
 A living map of comparable **SDG indicators for forcibly displaced people** (refugees, IDPs,
 stateless), drawn from **GAIN examples** (EGRISS). Public site:
-https://mitrovif.github.io/gain_sdg_workstream/ · Repo: https://github.com/mitrovif/gain_sdg_workstream
+https://egrisstats.github.io/gain_sdg_workstream/ · Repo: https://github.com/mitrovif/gain_sdg_workstream
 
 ## Scope rules (important when reasoning about the data)
 - Only **GAIN examples**; **government/NSO-produced preferred**; **data year 2018+** (post-IRRS); **no humanitarian/NGO-only** data.
