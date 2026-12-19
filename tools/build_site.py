@@ -107,8 +107,31 @@ for n in range(1, 18):
     if os.path.exists(a) and not os.path.exists(b):
         shutil.copy(a, b)
 
-D = {"rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev,
-     "calc": J("sdg_calculations.json")["indicators"], "below": J("sdg_below_country.json"),
+# Nigeria and DR Congo: the survey tables by state or province go on the portal's state outlines, so they get a map
+below = J("sdg_below_country.json")
+LV = {l["country"]: l for l in below["levels"]}
+STATE_MAPS = {
+    "NGA": {"lv": "Nigeria", "g": ["IDP", "Host"], "unit": "state", "alias": {}, "wtxt": "using the survey weight"},
+    "COD": {"lv": "DR Congo", "g": ["IDP", "Returned IDP", "Repatriated refugee", "Host community"], "unit": "province",
+            "alias": {"Kasaï": "KASAI", "Kasaï-Central": "KASAI CENTRAL", "Kasaï-Oriental": "KASAI ORIENTAL"},
+            "wtxt": "unweighted, as the file has no weight variable"},
+}
+for k, o in STATE_MAPS.items():
+    st, T = (Q["cm"].get(k) or {}).get("states"), below["tables"].get(k)
+    if not st or not T or k in below["maps"]:
+        continue
+    below["maps"][k] = {"areas": [{"n": x[1], "d": x[0]} for x in st]}
+    below["surveys"][k] = {"name": below["names"][k], "survey": LV[o["lv"]]["survey"], "g": o["g"], "unit": o["unit"],
+                           "alias": o["alias"], "wtxt": o["wtxt"]}
+    below["values"][k] = {c: {"nat": {}, "areas": A} for c, A in T["ind"].items()}
+    del below["tables"][k]
+
+# displaced people in every country, for the map of where values are missing
+popd = {k: [v["name"], v["ref"] + v["asy"], v["idps"], v["sta"], v["oip"]]
+        for k, v in J("displacement_population_all_countries.json").items() if v["total"] > 0}
+
+D = {"rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev, "popd": popd,
+     "calc": J("sdg_calculations.json")["indicators"], "below": below,
      "gen": gen, "vnr": J("vnr_2027.json"), "out": out, "ds": J("sdg_datasets.json")["datasets"]}
 json.dump(D, open(P("site", "sdg.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump(cm, open(P("site", "cm.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
