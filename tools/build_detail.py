@@ -17,6 +17,11 @@ P = lambda *a: os.path.join(ROOT, *a)
 E = lambda s: html.escape(str(s if s is not None else ""))
 J = lambda f: json.load(open(P("data", f), encoding="utf-8"))
 
+# short names for indicators that only come from reports (the same names as on the portal)
+RNAME = {"1.2.1": "Poverty", "2.2.1": "Child stunting", "2.2.2": "Child wasting", "3.1.2": "Skilled birth care", "3.8.1": "Antenatal care",
+         "4.2.1": "Early childhood development", "4.2.2": "Organised learning before primary", "4.4.1": "ICT skills", "5.3.1": "Married before 18",
+         "8.3.1": "Informal work", "8.5.2": "Unemployment", "8.7.1": "Child labour", "10.3.1": "Felt discriminated against",
+         "16.1.4": "Feeling safe walking alone", "16.2.1": "Violent discipline of children", "17.8.1": "Internet use"}
 calc, reports, below = J("sdg_calculations.json"), J("sdg_reports.json")["values"], J("sdg_below_country.json")
 home = open(P("index.html"), encoding="utf-8").read()
 style = re.search(r"<style>.*?</style>", home, re.S).group(0)
@@ -245,7 +250,7 @@ def build_calculated():
     for c in sorted(by):
         cards = []
         for r in sorted(by[c], key=lambda r: order(r["sdg"])):
-            name = IND[r["sdg"]]["name"] if r["sdg"] in IND else "Indicator " + r["sdg"]
+            name = IND[r["sdg"]]["name"] if r["sdg"] in IND else RNAME.get(r["sdg"], "Indicator " + r["sdg"])
             pg = r.get("page")
             cards.append("""<div class="rep" style="--gc:%s"><div class="top"><span><b>%s · %s</b><small>%s</small></span><b class="v">%s</b></div>
   %s%s

@@ -1,5 +1,5 @@
 {
- "about": "National values to read the displaced values against, for values that have no host comparison. The whole country stands in for the host population. A row with a value applies to that displaced value only; a row without applies to every displaced value for the country and indicator. Norway is from the same Statistics Norway table or chart as the displaced value; the rest are from the UN SDG Global Database, year nearest to the displaced value.",
+ "about": "National values to read the displaced values against, for values that have no host comparison. The whole country stands in for the host population. A row with a value applies to that displaced value only; a row without applies to every displaced value for the country and indicator. Norway is from the same Statistics Norway table or chart as the displaced value; the rest are from the UN SDG Global Database, year nearest to the displaced value. national/year are the most recent figure in the UN SDG Global Database (checked 19 Dec 2026); match keeps the figure for the year nearest the displaced value, where that differs. nature is the database's own label (country data, estimate, modelled estimate). same_source is true only where the comparison comes from the same table or chart as the displaced value; elsewhere it is a different national source and is marked with an asterisk. url opens the UN SDG country profile for the country.",
  "values": [
   {
    "country": "Norway",
@@ -10,7 +10,9 @@
    "label": "whole population",
    "source": "Statistics Norway (SSB), StatBank table 12599",
    "url": "https://www.ssb.no/statbank/table/12599",
-   "note": "Same table and same measure: low income below 60% of median, EU scale, people in student households left out. People with no immigrant background: 6.6%."
+   "note": "Same table and same measure: low income below 60% of median, EU scale, people in student households left out. People with no immigrant background: 6.6%.",
+   "same_source": true,
+   "displaced_year": "2024"
   },
   {
    "country": "Norway",
@@ -21,7 +23,9 @@
    "label": "rest of the population",
    "source": "Statistics Norway (SSB), article of 25 November 2025, figure 13",
    "url": "https://www.ssb.no/befolkning/innvandrere/artikler/stor-andel-med-lavinntekt-blant-syriske-kvoteflyktninger",
-   "note": "Same chart: persistent low income over three years. Other people with refugee background: 34.2%."
+   "note": "Same chart: persistent low income over three years. Other people with refugee background: 34.2%.",
+   "same_source": true,
+   "displaced_year": "2021–2023"
   },
   {
    "country": "Italy",
@@ -31,19 +35,37 @@
    "year": "2023",
    "label": "whole country",
    "source": "UN SDG Global Database, series VC_VOV_GDSD; from Eurobarometer",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The refugee figure is discrimination ever felt; the national figure is the past 12 months."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/ITA",
+   "note": "The refugee figure is discrimination ever felt; the national figure is the past 12 months.",
+   "same_source": false,
+   "series": "VC_VOV_GDSD",
+   "producer": "Eurobarometer",
+   "displaced_year": "2024",
+   "nature": "estimate"
   },
   {
    "country": "Italy",
    "sdg": "1.2.1",
    "value": "",
-   "national": "20%",
-   "year": "2021",
+   "national": "18.6%",
+   "year": "2025",
    "label": "whole country",
    "source": "UN SDG Global Database, series SI_POV_NAHC; from World Bank Poverty and Inequality Platform",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "Both are the at-risk-of-poverty rate (60% of median income)."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/ITA",
+   "note": "Both are the at-risk-of-poverty rate (60% of median income).",
+   "same_source": false,
+   "series": "SI_POV_NAHC",
+   "producer": "World Bank Poverty and Inequality Platform",
+   "displaced_year": "2024",
+   "nature": "country data",
+   "match": [
+    "2021",
+    "20%"
+   ],
+   "direct": {
+    "pub": "Eurostat, EU-SILC (dataset sdg_01_20), at-risk-of-poverty rate after social transfers, updated 8 Dec 2026",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_01_20/default/table?lang=en"
+   }
   },
   {
    "country": "Egypt",
@@ -53,8 +75,13 @@
    "year": "2021",
    "label": "whole country",
    "source": "UN SDG Global Database, series SI_POV_NAHC; from World Bank Poverty and Inequality Platform",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/EGY",
+   "note": "",
+   "same_source": false,
+   "series": "SI_POV_NAHC",
+   "producer": "World Bank Poverty and Inequality Platform",
+   "displaced_year": "2025",
+   "nature": "country data, adjusted"
   },
   {
    "country": "Egypt",
@@ -64,8 +91,13 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series AG_PRD_FIESMS; from FAO",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/EGY",
+   "note": "",
+   "same_source": false,
+   "series": "AG_PRD_FIESMS",
+   "producer": "FAO",
+   "displaced_year": "2025",
+   "nature": "estimate"
   },
   {
    "country": "Honduras",
@@ -75,30 +107,53 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series AG_PRD_FIESMS; from the national statistics office",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/HND",
+   "note": "",
+   "same_source": false,
+   "series": "AG_PRD_FIESMS",
+   "producer": "the national statistics office",
+   "displaced_year": "",
+   "nature": "country data, adjusted"
   },
   {
    "country": "Uganda",
    "sdg": "6.2.1",
    "value": "",
-   "national": "23%",
-   "year": "2022",
+   "national": "24%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVSAN; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The refugee figure is an improved toilet; the national figure is basic sanitation (improved and not shared)."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/UGA",
+   "note": "The refugee figure is an improved toilet; the national figure is basic sanitation (improved and not shared).",
+   "same_source": false,
+   "series": "SP_ACS_BSRVSAN",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2022",
+   "nature": "estimate",
+   "match": [
+    "2022",
+    "23%"
+   ]
   },
   {
    "country": "Uganda",
    "sdg": "7.1.1",
    "value": "",
-   "national": "47%",
-   "year": "2022",
+   "national": "55%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series EG_ACS_ELEC; from World Bank",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/UGA",
+   "note": "",
+   "same_source": false,
+   "series": "EG_ACS_ELEC",
+   "producer": "World Bank",
+   "displaced_year": "2022",
+   "nature": "modelled estimate",
+   "match": [
+    "2022",
+    "47%"
+   ]
   },
   {
    "country": "Uganda",
@@ -108,30 +163,69 @@
    "year": "2022",
    "label": "whole country",
    "source": "UN SDG Global Database, series SH_STA_BRTC; from UNICEF and WHO joint database",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/UGA",
+   "note": "",
+   "same_source": false,
+   "series": "SH_STA_BRTC",
+   "producer": "UNICEF and WHO joint database",
+   "displaced_year": "2022",
+   "nature": "country data"
+  },
+  {
+   "country": "Uganda",
+   "sdg": "6.1.1",
+   "value": "91%",
+   "national": "63%",
+   "year": "2024",
+   "label": "whole country",
+   "source": "UN SDG Global Database, series SP_ACS_BSRVH2O; from WHO/UNICEF Joint Monitoring Programme, 2025",
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/UGA",
+   "note": "Not the same measure: the refugee figure is improved drinking water; the national figure is basic drinking water (improved and within 30 minutes), which is lower by definition.",
+   "same_source": false,
+   "displaced_year": "",
+   "series": "SP_ACS_BSRVH2O",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "nature": "estimate"
   },
   {
    "country": "Colombia",
    "sdg": "1.2.1",
    "value": "",
-   "national": "37%",
-   "year": "2022",
+   "national": "32%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SI_POV_NAHC; from World Bank Poverty and Inequality Platform",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/COL",
+   "note": "",
+   "same_source": false,
+   "series": "SI_POV_NAHC",
+   "producer": "World Bank Poverty and Inequality Platform",
+   "displaced_year": "2022",
+   "nature": "country data, adjusted",
+   "match": [
+    "2022",
+    "37%"
+   ]
   },
   {
    "country": "Burkina Faso",
    "sdg": "2.1.2",
    "value": "",
    "national": "41%",
-   "year": "2023",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series AG_PRD_FIESMS; from the national statistics office",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/BFA",
+   "note": "",
+   "same_source": false,
+   "series": "AG_PRD_FIESMS",
+   "producer": "the national statistics office",
+   "displaced_year": "2023",
+   "nature": "estimate",
+   "match": [
+    "2023",
+    "41%"
+   ]
   },
   {
    "country": "Peru",
@@ -141,52 +235,97 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVH2O; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic drinking water."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/PER",
+   "note": "The national figure is basic drinking water.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVH2O",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2024",
+   "nature": "estimate"
   },
   {
    "country": "Morocco",
    "sdg": "6.1.1",
    "value": "",
-   "national": "90%",
-   "year": "2022",
+   "national": "92%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVH2O; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic drinking water."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/MAR",
+   "note": "The national figure is basic drinking water.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVH2O",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2022",
+   "nature": "estimate",
+   "match": [
+    "2022",
+    "90%"
+   ]
   },
   {
    "country": "Morocco",
    "sdg": "6.2.1",
    "value": "",
    "national": "88%",
-   "year": "2022",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVSAN; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic sanitation."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/MAR",
+   "note": "The national figure is basic sanitation.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVSAN",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2022",
+   "nature": "estimate",
+   "match": [
+    "2022",
+    "88%"
+   ]
   },
   {
    "country": "Morocco",
    "sdg": "7.1.1",
    "value": "",
    "national": "100%",
-   "year": "2022",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series EG_ACS_ELEC; from World Bank",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/MAR",
+   "note": "",
+   "same_source": false,
+   "series": "EG_ACS_ELEC",
+   "producer": "World Bank",
+   "displaced_year": "2022",
+   "nature": "modelled estimate",
+   "match": [
+    "2022",
+    "100%"
+   ]
   },
   {
    "country": "Morocco",
    "sdg": "8.5.2",
    "value": "",
-   "national": "12%",
-   "year": "2022",
+   "national": "13%",
+   "year": "2025",
    "label": "whole country",
    "source": "UN SDG Global Database, series SL_TLF_UEM; from the National Employment Survey (HCP)",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/MAR",
+   "note": "",
+   "same_source": false,
+   "series": "SL_TLF_UEM",
+   "producer": "the National Employment Survey (HCP)",
+   "displaced_year": "2022",
+   "nature": "country data",
+   "match": [
+    "2022",
+    "12%"
+   ],
+   "direct": {
+    "pub": "Haut-Commissariat au Plan (HCP), Activité, emploi et chômage: résultats annuels 2025",
+    "url": "https://www.hcp.ma/file/247824/"
+   }
   },
   {
    "country": "Nigeria",
@@ -196,8 +335,13 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series EG_ACS_ELEC; from World Bank",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/NGA",
+   "note": "",
+   "same_source": false,
+   "series": "EG_ACS_ELEC",
+   "producer": "World Bank",
+   "displaced_year": "",
+   "nature": "modelled estimate"
   },
   {
    "country": "Nigeria",
@@ -207,41 +351,73 @@
    "year": "2021",
    "label": "whole country",
    "source": "UN SDG Global Database, series VC_VOV_GDSD; from MICS 2021, National Bureau of Statistics",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/NGA",
+   "note": "",
+   "same_source": false,
+   "series": "VC_VOV_GDSD",
+   "producer": "MICS 2021, National Bureau of Statistics",
+   "displaced_year": "2023",
+   "nature": "estimate"
   },
   {
    "country": "Rwanda",
    "sdg": "6.1.1",
    "value": "",
-   "national": "60%",
-   "year": "2022",
+   "national": "61%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVH2O; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic drinking water."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/RWA",
+   "note": "The national figure is basic drinking water.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVH2O",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2022",
+   "nature": "estimate",
+   "match": [
+    "2022",
+    "60%"
+   ]
   },
   {
    "country": "Rwanda",
    "sdg": "6.2.1",
    "value": "",
-   "national": "79%",
-   "year": "2022",
+   "national": "81%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVSAN; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic sanitation."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/RWA",
+   "note": "The national figure is basic sanitation.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVSAN",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2022",
+   "nature": "estimate",
+   "match": [
+    "2022",
+    "79%"
+   ]
   },
   {
    "country": "Rwanda",
    "sdg": "7.1.1",
    "value": "",
-   "national": "51%",
-   "year": "2022",
+   "national": "72%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series EG_ACS_ELEC; from World Bank",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/RWA",
+   "note": "",
+   "same_source": false,
+   "series": "EG_ACS_ELEC",
+   "producer": "World Bank",
+   "displaced_year": "2022",
+   "nature": "country data",
+   "match": [
+    "2022",
+    "51%"
+   ]
   },
   {
    "country": "DR Congo",
@@ -251,8 +427,13 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series AG_PRD_FIESMS; from FAO",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/COD",
+   "note": "",
+   "same_source": false,
+   "series": "AG_PRD_FIESMS",
+   "producer": "FAO",
+   "displaced_year": "2024",
+   "nature": "estimate"
   },
   {
    "country": "DR Congo",
@@ -262,41 +443,93 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series EG_ACS_ELEC; from World Bank",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/COD",
+   "note": "",
+   "same_source": false,
+   "series": "EG_ACS_ELEC",
+   "producer": "World Bank",
+   "displaced_year": "2024",
+   "nature": "modelled estimate"
+  },
+  {
+   "country": "Lebanon",
+   "sdg": "6.1.1",
+   "value": "88%",
+   "national": "93%",
+   "year": "2024",
+   "label": "whole country",
+   "source": "UN SDG Global Database, series SP_ACS_BSRVH2O; from WHO/UNICEF Joint Monitoring Programme, 2025",
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "Both are basic drinking water.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVH2O",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2023",
+   "nature": "estimate",
+   "match": [
+    "2023",
+    "93%"
+   ]
   },
   {
    "country": "Lebanon",
    "sdg": "6.1.1",
    "value": "",
    "national": "48%",
-   "year": "2023",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SH_H2O_SAFE; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "",
+   "same_source": false,
+   "series": "SH_H2O_SAFE",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2023",
+   "nature": "estimate",
+   "match": [
+    "2023",
+    "48%"
+   ]
   },
   {
    "country": "Lebanon",
    "sdg": "6.2.1",
    "value": "",
    "national": "99%",
-   "year": "2023",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVSAN; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic sanitation."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "The national figure is basic sanitation.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVSAN",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2023",
+   "nature": "estimate",
+   "match": [
+    "2023",
+    "99%"
+   ]
   },
   {
    "country": "Lebanon",
    "sdg": "2.2.1",
    "value": "",
    "national": "10%",
-   "year": "2023",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SH_STA_STNT; from UNICEF, WHO and World Bank joint malnutrition estimates",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "",
+   "same_source": false,
+   "series": "SH_STA_STNT",
+   "producer": "UNICEF, WHO and World Bank joint malnutrition estimates",
+   "displaced_year": "2023",
+   "nature": "modelled estimate",
+   "match": [
+    "2023",
+    "10%"
+   ]
   },
   {
    "country": "Lebanon",
@@ -306,19 +539,33 @@
    "year": "2023",
    "label": "whole country",
    "source": "UN SDG Global Database, series SH_STA_WAST; from Lebanese Integrated Micronutrient and Anthropometry Survey 2023",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "",
+   "same_source": false,
+   "series": "SH_STA_WAST",
+   "producer": "Lebanese Integrated Micronutrient and Anthropometry Survey 2023",
+   "displaced_year": "2023",
+   "nature": "country data"
   },
   {
    "country": "Lebanon",
    "sdg": "4.2.2",
    "value": "",
-   "national": "79%",
-   "year": "2023",
+   "national": "87%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SE_PRE_PARTN; from UNESCO Institute for Statistics",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "",
+   "same_source": false,
+   "series": "SE_PRE_PARTN",
+   "producer": "UNESCO Institute for Statistics",
+   "displaced_year": "2023",
+   "nature": "country data",
+   "match": [
+    "2023",
+    "79%"
+   ]
   },
   {
    "country": "Lebanon",
@@ -328,19 +575,33 @@
    "year": "2016",
    "label": "whole country",
    "source": "UN SDG Global Database, series VC_VAW_PHYPYV; from MICS 2015–16",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is from 2016."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "The national figure is from 2016.",
+   "same_source": false,
+   "series": "VC_VAW_PHYPYV",
+   "producer": "MICS 2015–16",
+   "displaced_year": "2023",
+   "nature": "country data"
   },
   {
    "country": "Lebanon",
    "sdg": "17.8.1",
    "value": "",
-   "national": "82%",
-   "year": "2023",
+   "national": "81%",
+   "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series IT_USE_ii99; from ITU estimate",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The displaced figure is women aged 15 to 49; the national figure is everyone."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/LBN",
+   "note": "The displaced figure is women aged 15 to 49; the national figure is everyone.",
+   "same_source": false,
+   "series": "IT_USE_ii99",
+   "producer": "ITU estimate",
+   "displaced_year": "2023",
+   "nature": "estimate",
+   "match": [
+    "2023",
+    "82%"
+   ]
   },
   {
    "country": "Kenya",
@@ -350,8 +611,13 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVH2O; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic drinking water."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/KEN",
+   "note": "The national figure is basic drinking water.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVH2O",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2024",
+   "nature": "estimate"
   },
   {
    "country": "Kenya",
@@ -361,8 +627,13 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series SP_ACS_BSRVSAN; from WHO/UNICEF Joint Monitoring Programme, 2025",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": "The national figure is basic sanitation."
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/KEN",
+   "note": "The national figure is basic sanitation.",
+   "same_source": false,
+   "series": "SP_ACS_BSRVSAN",
+   "producer": "WHO/UNICEF Joint Monitoring Programme, 2025",
+   "displaced_year": "2024",
+   "nature": "estimate"
   },
   {
    "country": "Kenya",
@@ -372,8 +643,13 @@
    "year": "2024",
    "label": "whole country",
    "source": "UN SDG Global Database, series EG_ACS_ELEC; from World Bank",
-   "url": "https://unstats.un.org/sdgs/dataportal/database",
-   "note": ""
+   "url": "https://unstats.un.org/sdgs/dataportal/countryprofiles/KEN",
+   "note": "",
+   "same_source": false,
+   "series": "EG_ACS_ELEC",
+   "producer": "World Bank",
+   "displaced_year": "2024",
+   "nature": "modelled estimate"
   }
  ]
 }
