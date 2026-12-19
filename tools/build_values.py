@@ -4,8 +4,9 @@
 data/sdg_values.json is the file to edit: one row per value.
 This script turns it into what the pages use:
 
-  data/sdg_values.js   loaded by sdg-map.html and globe.html
-  index.html, sdg-map.html   the counts marked data-v="..." are rewritten
+  data/sdg_values.js   kept for other sites that load it
+  site/sdg.json        rebuilt by tools/build_site.py, which this script runs last
+  index.html counts every figure itself from site/sdg.json
 
   python3 tools/build_values.py          rebuild
   python3 tools/build_values.py --check  change nothing; exit 1 if the pages
@@ -79,7 +80,7 @@ put(P("data", "sdg_values.js"), js)
 
 # ---- counts printed on the pages ----
 # Every element marked data-v="<figure>" is rewritten. index.html must carry all of them.
-for page, required in (("index.html", True), ("sdg-map.html", False), ("globe.html", False)):
+for page, required in ():  # index.html now counts from site/sdg.json; nothing to rewrite
     html = open(P(page), encoding="utf-8").read()
     new = html
     for key, val in figures.items():
@@ -130,3 +131,7 @@ if problems:
 if stale:
     print("OUT OF STEP with data/sdg_values.json:", ", ".join(stale), "- run tools/build_values.py")
     sys.exit(1)
+
+if not CHECK:
+    import subprocess
+    subprocess.run([sys.executable, P("tools", "build_site.py")], check=True)

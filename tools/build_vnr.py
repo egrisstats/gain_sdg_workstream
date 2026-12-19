@@ -7,6 +7,9 @@ The page head and the brand bar are taken from index.html so the two stay alike.
 
   python3 tools/build_vnr.py
 """
+import sys
+sys.exit("Retired on 19 Dec 2026: vnr.html now forward to index.html, the single SDG page. "
+         "Its data is built by tools/build_site.py.")
 import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

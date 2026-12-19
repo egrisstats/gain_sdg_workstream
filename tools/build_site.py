@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Build the data behind index.html, the SDG deep dive of the EGRISS portal.
+
+Reads this repository's data files and, for maps, the egriss-portal repository
+checked out next to this one (../egriss-portal). Writes:
+
+  site/sdg.json          values, comparisons, report pages, calculations,
+                         values below country level, VNR 2027, outreach
+  site/cm.json           country outlines, neighbours and GAIN locations
+  site/world.json        world outlines
+  site/relief/<ISO>.jpg  shaded relief for each country with values
+  sdg/<n>.png            official SDG goal icons that are missing here
+
+The world relief image (site/world_relief.jpg) is made once with
+tools/mk_world_relief.py from Natural Earth; it is not rebuilt here.
+
+  python3 tools/build_site.py
+"""
+import csv, json, os, re, shutil, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+PORTAL = os.path.join(os.path.dirname(ROOT), "egriss-portal")
+OUT = P("site")
+os.makedirs(P("site", "relief"), exist_ok=True)
+
+ISO = {"Norway": "NOR", "Lebanon": "LBN", "United Kingdom": "GBR", "Morocco": "MAR", "Rwanda": "RWA", "Egypt": "EGY",
+       "Kenya": "KEN", "Uganda": "UGA", "Zambia": "ZMB", "Honduras": "HND", "Italy": "ITA", "Jordan": "JOR", "Somalia": "SOM",
+       "Colombia": "COL", "Burkina Faso": "BFA", "Peru": "PER", "Nigeria": "NGA", "DR Congo": "COD",
+       "Democratic Republic of the Congo": "COD", "Mexico": "MEX", "Moldova": "MDA", "Republic of Moldova": "MDA",
+       "Cameroon": "CMR", "Malawi": "MWI", "Mozambique": "MOZ", "Pakistan": "PAK", "South Sudan": "SSD", "Ecuador": "ECU",
+       "Bangladesh": "BGD", "State of Palestine": "PSE"}
+NAME = {"1.2.1": "Poverty", "1.4.1": "Basic services", "1.4.2": "Land tenure", "2.1.2": "Food insecurity",
+        "2.2.1": "Child stunting", "2.2.2": "Child wasting", "3.1.2": "Skilled birth care", "3.8.1": "Antenatal care",
+        "4.1.1": "Learning", "4.1.2": "School completion or attendance", "4.2.1": "Early childhood development",
+        "4.2.2": "Organised learning before primary", "4.4.1": "ICT skills", "5.3.1": "Married before 18",
+        "6.1.1": "Drinking water", "6.2.1": "Sanitation", "7.1.1": "Electricity", "8.3.1": "Informal work",
+        "8.5.2": "Unemployment", "8.7.1": "Child labour", "10.3.1": "Felt discriminated against", "11.1.1": "Housing",
+        "16.1.4": "Feeling safe", "16.2.1": "Violent discipline", "16.9.1": "Birth registration",
+        "16.b.1": "Equal treatment", "17.8.1": "Internet use"}
+
+num = lambda s: float(re.sub(r"[^0-9.]", "", s)) if s and re.search(r"\d", s) else None
+J = lambda f: json.load(open(P("data", f), encoding="utf-8"))
+
+src = J("sdg_values.json")
+pri = src["priority_indicators"]
+nat = J("sdg_national.json")["values"]
+
+def comparison(r):
+    same = [n for n in nat if n["country"] == r["country"] and n["sdg"] == r["sdg"] and n["value"] == r["value"] and n.get("same_source")]
+    if same:
+        n = same[0]
+        return {"v": num(n["national"]), "kind": "same", "year": n["year"], "label": "Whole population, same source, " + n["year"],
+                "src": n["source"], "url": n.get("url", "")}
+    if r["host"]:
+        return {"v": num(r["host"]), "kind": "host", "label": "Host population, same survey"}
+    hit = [n for n in nat if n["country"] == r["country"] and n["sdg"] == r["sdg"] and n["value"] == r["value"]] or \
+          [n for n in nat if n["country"] == r["country"] and n["sdg"] == r["sdg"] and not n["value"]]
+    if not hit:
+        return None
+    n = hit[0]; yr, v = (n.get("match") or [n["year"], n["national"]])
+    same = n.get("same_source")
+    return {"v": num(v), "kind": "same" if same else "nat", "year": yr,
+            "label": ("Whole population, same source, " if same else "Whole country, ") + yr,
+            "src": n["source"], "url": n.get("url", "")}
+
+rows = []
+for r in src["values"]:
+    v = num(r["value"])
+    if v is None:
+        continue
+    rows.append({"c": r["country"], "i": r["sdg"], "n": NAME.get(r["sdg"], r["sdg"]), "v": v, "how": r["how"],
+                 "layer": r["layer"], "pop": r["population"], "yr": r["year"], "src": r["source"],
+                 "pri": r["sdg"] in pri, "cmp": comparison(r)})
+
+ev = {}
+for e in J("sdg_reports.json")["values"]:
+    if not os.path.exists(P(e["image"])):
+        continue
+    ev.setdefault(e["country"], []).append({"i": e["sdg"], "v": e["value"], "pop": e["population"], "img": e["image"],
+        "w": e["w"], "h": e["h"], "t": e["title"], "p": e["publisher"], "pg": e["page"], "u": e["url"]})
+
+def rd(f):
+    return list(csv.DictReader(open(P("data", f), encoding="utf-8-sig")))
+out = [{"c": r["country"], "what": r["source"], "who": r["ask_who"], "pop": r["population"], "ask": r["ask"],
+        "st": r["status"], "kind": "Census or national survey"} for r in rd("nso_census_targets.csv")]
+out += [{"c": r["country"], "what": r["survey"], "who": r["ask_who"], "pop": r["population"], "ask": r["what_we_need"],
+         "st": r["status"], "kind": "MICS"} for r in rd("mics_acquisition_targets.csv")]
+
+# maps come from the portal, so the two sites draw the same countries the same way
+s = open(os.path.join(PORTAL, "index.html"), encoding="utf-8").read()
+Q, _ = json.JSONDecoder().raw_decode(s[s.index("const Q = ") + 10:])
+gen = {k: {**Q["sub"]["gen"][k], "map": Q["sub"]["map"].get(k)} for k in ("KEN", "RWA", "MWI") if k in Q["sub"]["gen"]}
+isos = sorted({ISO[r["c"]] for r in rows})
+cm = {}
+for k in isos:
+    m = Q["cm"].get(k)
+    if not m:
+        continue
+    pts = sorted(m["pts"], key=lambda p: -(len(p) > 4 and bool(p[4])))[:400]
+    cm[k] = {x: m.get(x) for x in ("w", "h", "land", "near", "nlab")}; cm[k]["pts"] = pts
+    rel = os.path.join(PORTAL, "relief", k + ".jpg")
+    if os.path.exists(rel):
+        shutil.copy(rel, P("site", "relief", k + ".jpg"))
+for n in range(1, 18):
+    a, b = os.path.join(PORTAL, "sdg", f"{n}.png"), P("sdg", f"{n}.png")
+    if os.path.exists(a) and not os.path.exists(b):
+        shutil.copy(a, b)
+
+D = {"rows": rows, "name": NAME, "pri": pri, "iso": ISO, "ev": ev,
+     "calc": J("sdg_calculations.json")["indicators"], "below": J("sdg_below_country.json"),
+     "gen": gen, "vnr": J("vnr_2027.json"), "out": out, "ds": J("sdg_datasets.json")["datasets"]}
+json.dump(D, open(P("site", "sdg.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(cm, open(P("site", "cm.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"type": "FeatureCollection", "features": Q["geo"]}, open(P("site", "world.json"), "w"), separators=(",", ":"))
+print(f"{len(rows)} values, {len({r['c'] for r in rows})} countries, {sum(1 for r in rows if r['cmp'])} with a comparison, "
+      f"{sum(len(v) for v in ev.values())} report pages, {len(cm)} country maps")
